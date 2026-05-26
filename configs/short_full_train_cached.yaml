@@ -1,0 +1,9 @@
+_base_: av_heatmap_cached_aug.yaml
+run_name: short_heatmap_cached_final_diagnostic
+
+train:
+  epochs: 3
+  batch_size: 2
+  max_train_steps: null
+  log_every: 20
+

@@ -1,0 +1,12 @@
+_base_: av_conformer_aug_cached.yaml
+run_name: av_heatmap_only_cached
+
+visual:
+  enabled: true
+  visual_mode: heatmap_only
+  use_heatmap_encoder: true
+  use_heatmap_embedding: false
+  use_structured_tokens: false
+  use_object_tokens: false
+  use_pose_tokens: false
+

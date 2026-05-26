@@ -1,0 +1,150 @@
+project_root: /home/wanghuayang/code/av_seld
+audio_root: /home/wanghuayang/code/AV-SELD/data_dcase2023_task3/mic_dev
+video_root: /home/wanghuayang/code/AV-SELD/data_dcase2023_task3/video_dev
+labels_root: /home/wanghuayang/code/av_seld/data/labels_dev
+frames_root: /home/wanghuayang/code/av_seld/data/frames_dev
+visual_cache_root: null
+audio_cache_root: /home/wanghuayang/code/av_seld/data/audio_cache
+stats_root: /home/wanghuayang/code/av_seld/data/stats
+experiments_root: /home/wanghuayang/code/av_seld/experiments
+outputs_root: /home/wanghuayang/code/av_seld/outputs
+ffmpeg: /home/wanghuayang/anaconda3/envs/openmmlab/bin/ffmpeg
+ffprobe: /home/wanghuayang/anaconda3/envs/openmmlab/bin/ffprobe
+
+seed: 1337
+run_name: av_sai_conformer
+num_classes: 13
+fps: 10
+sample_rate: 24000
+
+splits:
+  train_patterns: ["dev-train-*"]
+  test_patterns: ["dev-test-*"]
+
+data:
+  chunk_frames: 96
+  train_random_crop: true
+  max_label_points_per_instance: 256
+  label_cache_size: 8
+  use_audio_cache: false
+  audio_cache_root: /home/wanghuayang/code/av_seld/data/audio_cache
+  use_visual_cache: true
+  visual_cache_root: null
+  require_video: true
+  require_visual_cache: true
+  require_frames: false
+  scan_label_max_frame: false
+  allow_missing_video: false
+  exclusion_list: /home/wanghuayang/code/av_seld/data/excluded_missing_video_sequences.txt
+  missing_visual_dropout: 0.15
+  map_height: 45
+  map_width: 90
+  image_height: 180
+  image_width: 360
+  num_workers: 2
+
+audio:
+  n_fft: 512
+  hop_length: 240
+  win_length: 512
+  n_mels: 64
+  f_min: 50
+  f_max: 12000
+  gcc_max_lag: 8
+  in_channels: 22
+  use_cache: false
+  cache_dtype: float16
+
+visual:
+  enabled: true
+  cache_candidates:
+    - /home/wanghuayang/code/av_seld/data/visual_cache
+    - /home/wanghuayang/code/AV-SELD/data_dcase2023_task3/features/dino_pose_heatmap_cache/video_dev
+    - /home/wanghuayang/code/AV-SELD/data_dcase2023_task3/features/h5py_dino_pose_heatmap
+    - /home/wanghuayang/code/AV-SELD/data_dcase2023_task3/features/h5py_gdino_pose_heatmap_tokens
+  heatmap_channels: 24
+  heatmap_embedding_dim: 96
+  structured_token_dim: 12
+  max_object_tokens: 8
+  max_pose_tokens: 18
+  use_heatmap_embedding: true
+  use_structured_tokens: true
+  use_object_tokens: true
+  use_pose_tokens: true
+  feature_dropout: 0.15
+
+augment:
+  enabled: true
+  audio_gain_db: 3.0
+  additive_noise_std: 0.003
+  spec_time_mask: 6
+  spec_freq_mask: 8
+  channel_dropout_prob: 0.05
+  channel_noise_std: 0.002
+  missing_modality_dropout: 0.15
+  visual_feature_dropout_prob: 0.08
+  visual_token_dropout_prob: 0.08
+  visual_noise_std: 0.01
+
+model:
+  name: AVSAIConformer
+  d_model: 192
+  audio_in_channels: 22
+  conformer_layers: 4
+  decoder_layers: 2
+  visual_layers: 1
+  heads: 6
+  ff_mult: 4
+  conv_kernel: 15
+  dropout: 0.15
+  fusion: gated_cross_attention
+  audio_only: false
+  map_height: 45
+  map_width: 90
+  distance_scale_cm: 500.0
+
+loss:
+  activity: 1.0
+  energy: 5.0
+  dice: 1.0
+  peak: 2.0
+  distance: 0.2
+  smoothness: 0.05
+  pearson: 0.0
+  focal_alpha: 2.0
+  focal_beta: 4.0
+
+train:
+  batch_size: 2
+  epochs: 30
+  lr: 0.0002
+  weight_decay: 0.01
+  warmup_steps: 500
+  amp: true
+  grad_clip: 1.0
+  validate_every: 1
+  log_every: 20
+  max_train_steps: null
+  resume: null
+
+postprocess:
+  export_mode: contour_region_points
+  activity_threshold: 0.35
+  energy_threshold: 0.25
+  peak_threshold: 0.25
+  top_k_points: 20
+  max_region_points: 120
+  boundary_points: 48
+  interior_points: 48
+  gaussian_blob_sigma_deg: 6.0
+  gaussian_blob_radius_deg: 14.0
+  relative_threshold: 0.45
+  min_component_pixels: 1
+  max_instances_per_class: 3
+  max_classes_per_frame: 5
+  min_instance_score: 0.35
+  temporal_smoothing: 0.0
+
+eval:
+  sigma_deg: 6.0
+  energy_threshold: 0.10

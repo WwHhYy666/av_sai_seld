@@ -1,0 +1,42 @@
+_base_: av_conformer_aug_cached.yaml
+run_name: full_heatmap_cached_energy_focus_final
+loss_profile: localization_energy_focused
+
+data:
+  use_audio_cache: true
+  audio_cache_root: /home/wanghuayang/code/av_seld/data/audio_cache
+  use_visual_cache: true
+  visual_cache_root: /home/wanghuayang/code/av_seld/data/visual_cache_embedding
+  label_cache_root: /home/wanghuayang/code/av_seld/data/label_cache_sparse
+  require_label_cache: true
+  require_video: true
+  require_visual_cache: true
+  allow_missing_video: false
+  scan_label_max_frame: true
+  chunk_frames: 96
+  train_random_crop: true
+  num_workers: 2
+  persistent_workers: true
+  prefetch_factor: 2
+
+audio:
+  use_cache: true
+
+visual:
+  enabled: true
+  visual_mode: heatmap_embedding
+  use_heatmap_encoder: false
+  use_heatmap_embedding: true
+  use_structured_tokens: false
+  use_object_tokens: false
+  use_pose_tokens: false
+
+augment:
+  enabled: true
+
+train:
+  epochs: 30
+  batch_size: 2
+  lr: 0.0001
+  amp: false
+  max_train_steps: null

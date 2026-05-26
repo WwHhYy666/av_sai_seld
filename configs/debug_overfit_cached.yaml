@@ -1,0 +1,35 @@
+_base_: debug_overfit.yaml
+run_name: debug_overfit_cached
+loss_profile: localization_energy_focused
+
+data:
+  use_audio_cache: true
+  audio_cache_root: /home/wanghuayang/code/av_seld/data/audio_cache
+  use_visual_cache: true
+  visual_cache_root: /home/wanghuayang/code/av_seld/data/visual_cache_embedding
+  label_cache_root: /home/wanghuayang/code/av_seld/data/label_cache_sparse
+  require_label_cache: false
+  require_video: true
+  require_visual_cache: true
+  num_workers: 0
+
+audio:
+  use_cache: true
+
+augment:
+  enabled: false
+
+visual:
+  enabled: true
+  visual_mode: heatmap_embedding
+  use_heatmap_encoder: false
+  use_heatmap_embedding: true
+  use_structured_tokens: false
+  use_object_tokens: false
+  use_pose_tokens: false
+
+train:
+  amp: false
+  epochs: 50
+  max_train_steps: 200
+  log_every: 10

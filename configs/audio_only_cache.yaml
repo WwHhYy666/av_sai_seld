@@ -1,0 +1,11 @@
+_base_: av_conformer_aug_cached.yaml
+run_name: audio_only_cached
+
+visual:
+  enabled: false
+
+model:
+  audio_only: true
+
+data:
+  require_visual_cache: false

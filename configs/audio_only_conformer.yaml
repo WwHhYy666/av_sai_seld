@@ -1,0 +1,13 @@
+_base_: av_conformer.yaml
+run_name: audio_only_conformer
+visual:
+  enabled: false
+data:
+  require_video: false
+  require_visual_cache: false
+  allow_missing_video: true
+model:
+  audio_only: true
+  fusion: none
+augment:
+  missing_modality_dropout: 1.0

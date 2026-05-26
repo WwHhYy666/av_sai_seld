@@ -1,0 +1,1602 @@
+{
+  "config": "/home/wanghuayang/code/av_seld/configs/av_heatmap_cached_aug.yaml",
+  "audio_cache_root": "/home/wanghuayang/code/av_seld/data/audio_cache",
+  "visual_cache_root": "/home/wanghuayang/code/av_seld/data/visual_cache_embedding",
+  "label_cache_root": "/home/wanghuayang/code/av_seld/data/label_cache_sparse",
+  "audio_manifest": {
+    "root": "/home/wanghuayang/code/av_seld/data/audio_cache",
+    "config": "configs/av_conformer_aug_cached.yaml",
+    "split": "all",
+    "num_sequences": 156,
+    "num_built": 156,
+    "num_skipped": 0,
+    "num_failed": 0,
+    "num_files_listed": 156,
+    "num_excluded_missing_video_sequences": 12
+  },
+  "visual_manifest": {
+    "output_root": "/home/wanghuayang/code/av_seld/data/visual_cache_embedding",
+    "source_root": "/home/wanghuayang/code/av_seld/data/visual_cache",
+    "config": "configs/av_structured_tokens_cached.yaml",
+    "cache_type": "heatmap_embedding_only",
+    "num_sequences": 156,
+    "num_built": 156,
+    "num_skipped": 0,
+    "num_missing_source": 0,
+    "num_failed": 0,
+    "num_files_listed": 156,
+    "num_excluded_missing_video_sequences": 12
+  },
+  "label_manifest": {
+    "output_root": "/home/wanghuayang/code/av_seld/data/label_cache_sparse",
+    "config": "configs/av_heatmap_cached_aug.yaml",
+    "cache_type": "sparse_label_sequence",
+    "num_sequences": 156,
+    "num_built": 154,
+    "num_skipped": 2,
+    "num_failed": 0,
+    "max_points_per_instance": 384,
+    "num_files_listed": 156,
+    "num_excluded_missing_video_sequences": 12
+  },
+  "inventory": {
+    "total_audio_sequences": 168,
+    "total_video_sequences": 156,
+    "total_label_sequences": 168,
+    "missing_video_sequences": [
+      "dev-train-sony/fold3_room21_mix001",
+      "dev-train-sony/fold3_room21_mix002",
+      "dev-train-sony/fold3_room21_mix003",
+      "dev-train-sony/fold3_room21_mix004",
+      "dev-train-sony/fold3_room21_mix005",
+      "dev-train-sony/fold3_room21_mix006",
+      "dev-train-sony/fold3_room21_mix007",
+      "dev-train-sony/fold3_room21_mix008",
+      "dev-train-sony/fold3_room21_mix009",
+      "dev-train-sony/fold3_room21_mix010",
+      "dev-train-sony/fold3_room21_mix011",
+      "dev-train-sony/fold3_room21_mix012"
+    ],
+    "missing_visual_cache_sequences": [],
+    "missing_frame_dirs_or_0000": [
+      "dev-test-sony/fold4_room23_mix002",
+      "dev-test-sony/fold4_room23_mix003",
+      "dev-test-sony/fold4_room23_mix004",
+      "dev-test-sony/fold4_room23_mix005",
+      "dev-test-sony/fold4_room23_mix006",
+      "dev-test-sony/fold4_room23_mix007",
+      "dev-test-sony/fold4_room23_mix008",
+      "dev-test-sony/fold4_room23_mix009",
+      "dev-test-sony/fold4_room23_mix010",
+      "dev-test-sony/fold4_room23_mix011",
+      "dev-test-sony/fold4_room23_mix012",
+      "dev-test-sony/fold4_room23_mix013",
+      "dev-test-sony/fold4_room23_mix014",
+      "dev-test-sony/fold4_room24_mix001",
+      "dev-test-sony/fold4_room24_mix002",
+      "dev-test-sony/fold4_room24_mix003",
+      "dev-test-sony/fold4_room24_mix004",
+      "dev-test-sony/fold4_room24_mix005",
+      "dev-test-sony/fold4_room24_mix006",
+      "dev-test-sony/fold4_room24_mix007",
+      "dev-test-sony/fold4_room24_mix008",
+      "dev-test-sony/fold4_room24_mix009",
+      "dev-test-sony/fold4_room24_mix010",
+      "dev-test-sony/fold4_room24_mix011",
+      "dev-test-sony/fold4_room24_mix012",
+      "dev-test-sony/fold4_room24_mix013",
+      "dev-test-sony/fold4_room24_mix014",
+      "dev-test-sony/fold4_room24_mix015",
+      "dev-test-sony/fold4_room24_mix016",
+      "dev-test-tau/fold4_room10_mix001",
+      "dev-test-tau/fold4_room10_mix002",
+      "dev-test-tau/fold4_room10_mix003",
+      "dev-test-tau/fold4_room10_mix004",
+      "dev-test-tau/fold4_room10_mix005",
+      "dev-test-tau/fold4_room10_mix006",
+      "dev-test-tau/fold4_room10_mix007",
+      "dev-test-tau/fold4_room10_mix008",
+      "dev-test-tau/fold4_room10_mix009",
+      "dev-test-tau/fold4_room15_mix001",
+      "dev-test-tau/fold4_room15_mix002",
+      "dev-test-tau/fold4_room15_mix003",
+      "dev-test-tau/fold4_room15_mix004",
+      "dev-test-tau/fold4_room15_mix005",
+      "dev-test-tau/fold4_room15_mix006",
+      "dev-test-tau/fold4_room15_mix007",
+      "dev-test-tau/fold4_room15_mix008",
+      "dev-test-tau/fold4_room15_mix009",
+      "dev-test-tau/fold4_room15_mix010",
+      "dev-test-tau/fold4_room16_mix001",
+      "dev-test-tau/fold4_room16_mix002",
+      "dev-test-tau/fold4_room16_mix003",
+      "dev-test-tau/fold4_room16_mix004",
+      "dev-test-tau/fold4_room16_mix005",
+      "dev-test-tau/fold4_room16_mix006",
+      "dev-test-tau/fold4_room16_mix007",
+      "dev-test-tau/fold4_room16_mix008",
+      "dev-test-tau/fold4_room16_mix009",
+      "dev-test-tau/fold4_room16_mix010",
+      "dev-test-tau/fold4_room16_mix011",
+      "dev-test-tau/fold4_room16_mix012",
+      "dev-test-tau/fold4_room16_mix013",
+      "dev-test-tau/fold4_room16_mix014",
+      "dev-test-tau/fold4_room2_mix001",
+      "dev-test-tau/fold4_room2_mix002",
+      "dev-test-tau/fold4_room2_mix003",
+      "dev-test-tau/fold4_room2_mix004",
+      "dev-test-tau/fold4_room2_mix005",
+      "dev-test-tau/fold4_room2_mix006",
+      "dev-test-tau/fold4_room8_mix001",
+      "dev-test-tau/fold4_room8_mix002",
+      "dev-test-tau/fold4_room8_mix003",
+      "dev-test-tau/fold4_room8_mix004",
+      "dev-test-tau/fold4_room8_mix005",
+      "dev-test-tau/fold4_room8_mix006",
+      "dev-test-tau/fold4_room8_mix007",
+      "dev-test-tau/fold4_room8_mix008",
+      "dev-test-tau/fold4_room8_mix009",
+      "dev-train-sony/fold3_room21_mix013",
+      "dev-train-sony/fold3_room21_mix014",
+      "dev-train-sony/fold3_room21_mix015",
+      "dev-train-sony/fold3_room21_mix016",
+      "dev-train-sony/fold3_room21_mix017",
+      "dev-train-sony/fold3_room21_mix018",
+      "dev-train-sony/fold3_room21_mix019",
+      "dev-train-sony/fold3_room21_mix020",
+      "dev-train-sony/fold3_room21_mix021",
+      "dev-train-sony/fold3_room21_mix022",
+      "dev-train-sony/fold3_room21_mix023",
+      "dev-train-sony/fold3_room21_mix024",
+      "dev-train-sony/fold3_room21_mix025",
+      "dev-train-sony/fold3_room21_mix026",
+      "dev-train-sony/fold3_room21_mix027",
+      "dev-train-sony/fold3_room21_mix028",
+      "dev-train-sony/fold3_room21_mix029",
+      "dev-train-sony/fold3_room22_mix001",
+      "dev-train-sony/fold3_room22_mix002",
+      "dev-train-sony/fold3_room22_mix004",
+      "dev-train-sony/fold3_room22_mix005",
+      "dev-train-sony/fold3_room22_mix006",
+      "dev-train-sony/fold3_room22_mix007",
+      "dev-train-sony/fold3_room22_mix008",
+      "dev-train-sony/fold3_room22_mix009",
+      "dev-train-sony/fold3_room22_mix010",
+      "dev-train-sony/fold3_room22_mix011",
+      "dev-train-tau/fold3_room12_mix001",
+      "dev-train-tau/fold3_room12_mix002",
+      "dev-train-tau/fold3_room12_mix003",
+      "dev-train-tau/fold3_room12_mix004",
+      "dev-train-tau/fold3_room12_mix005",
+      "dev-train-tau/fold3_room12_mix006",
+      "dev-train-tau/fold3_room12_mix007",
+      "dev-train-tau/fold3_room12_mix008",
+      "dev-train-tau/fold3_room12_mix009",
+      "dev-train-tau/fold3_room12_mix010",
+      "dev-train-tau/fold3_room13_mix001",
+      "dev-train-tau/fold3_room13_mix002",
+      "dev-train-tau/fold3_room13_mix003",
+      "dev-train-tau/fold3_room13_mix004",
+      "dev-train-tau/fold3_room13_mix005",
+      "dev-train-tau/fold3_room13_mix006",
+      "dev-train-tau/fold3_room13_mix007",
+      "dev-train-tau/fold3_room13_mix008",
+      "dev-train-tau/fold3_room13_mix009",
+      "dev-train-tau/fold3_room14_mix001",
+      "dev-train-tau/fold3_room14_mix002",
+      "dev-train-tau/fold3_room14_mix003",
+      "dev-train-tau/fold3_room14_mix004",
+      "dev-train-tau/fold3_room4_mix001",
+      "dev-train-tau/fold3_room4_mix004",
+      "dev-train-tau/fold3_room4_mix005",
+      "dev-train-tau/fold3_room4_mix006",
+      "dev-train-tau/fold3_room4_mix007",
+      "dev-train-tau/fold3_room4_mix008",
+      "dev-train-tau/fold3_room6_mix001",
+      "dev-train-tau/fold3_room6_mix002",
+      "dev-train-tau/fold3_room6_mix003",
+      "dev-train-tau/fold3_room6_mix004",
+      "dev-train-tau/fold3_room6_mix005",
+      "dev-train-tau/fold3_room6_mix006",
+      "dev-train-tau/fold3_room6_mix007",
+      "dev-train-tau/fold3_room7_mix001",
+      "dev-train-tau/fold3_room7_mix002",
+      "dev-train-tau/fold3_room7_mix003",
+      "dev-train-tau/fold3_room7_mix004",
+      "dev-train-tau/fold3_room7_mix005",
+      "dev-train-tau/fold3_room7_mix006",
+      "dev-train-tau/fold3_room9_mix001",
+      "dev-train-tau/fold3_room9_mix002",
+      "dev-train-tau/fold3_room9_mix003",
+      "dev-train-tau/fold3_room9_mix004",
+      "dev-train-tau/fold3_room9_mix005",
+      "dev-train-tau/fold3_room9_mix006",
+      "dev-train-tau/fold3_room9_mix007",
+      "dev-train-tau/fold3_room9_mix008"
+    ],
+    "valid_av_sequences": [
+      "dev-test-sony/fold4_room23_mix001",
+      "dev-test-sony/fold4_room23_mix002",
+      "dev-test-sony/fold4_room23_mix003",
+      "dev-test-sony/fold4_room23_mix004",
+      "dev-test-sony/fold4_room23_mix005",
+      "dev-test-sony/fold4_room23_mix006",
+      "dev-test-sony/fold4_room23_mix007",
+      "dev-test-sony/fold4_room23_mix008",
+      "dev-test-sony/fold4_room23_mix009",
+      "dev-test-sony/fold4_room23_mix010",
+      "dev-test-sony/fold4_room23_mix011",
+      "dev-test-sony/fold4_room23_mix012",
+      "dev-test-sony/fold4_room23_mix013",
+      "dev-test-sony/fold4_room23_mix014",
+      "dev-test-sony/fold4_room24_mix001",
+      "dev-test-sony/fold4_room24_mix002",
+      "dev-test-sony/fold4_room24_mix003",
+      "dev-test-sony/fold4_room24_mix004",
+      "dev-test-sony/fold4_room24_mix005",
+      "dev-test-sony/fold4_room24_mix006",
+      "dev-test-sony/fold4_room24_mix007",
+      "dev-test-sony/fold4_room24_mix008",
+      "dev-test-sony/fold4_room24_mix009",
+      "dev-test-sony/fold4_room24_mix010",
+      "dev-test-sony/fold4_room24_mix011",
+      "dev-test-sony/fold4_room24_mix012",
+      "dev-test-sony/fold4_room24_mix013",
+      "dev-test-sony/fold4_room24_mix014",
+      "dev-test-sony/fold4_room24_mix015",
+      "dev-test-sony/fold4_room24_mix016",
+      "dev-test-tau/fold4_room10_mix001",
+      "dev-test-tau/fold4_room10_mix002",
+      "dev-test-tau/fold4_room10_mix003",
+      "dev-test-tau/fold4_room10_mix004",
+      "dev-test-tau/fold4_room10_mix005",
+      "dev-test-tau/fold4_room10_mix006",
+      "dev-test-tau/fold4_room10_mix007",
+      "dev-test-tau/fold4_room10_mix008",
+      "dev-test-tau/fold4_room10_mix009",
+      "dev-test-tau/fold4_room15_mix001",
+      "dev-test-tau/fold4_room15_mix002",
+      "dev-test-tau/fold4_room15_mix003",
+      "dev-test-tau/fold4_room15_mix004",
+      "dev-test-tau/fold4_room15_mix005",
+      "dev-test-tau/fold4_room15_mix006",
+      "dev-test-tau/fold4_room15_mix007",
+      "dev-test-tau/fold4_room15_mix008",
+      "dev-test-tau/fold4_room15_mix009",
+      "dev-test-tau/fold4_room15_mix010",
+      "dev-test-tau/fold4_room16_mix001",
+      "dev-test-tau/fold4_room16_mix002",
+      "dev-test-tau/fold4_room16_mix003",
+      "dev-test-tau/fold4_room16_mix004",
+      "dev-test-tau/fold4_room16_mix005",
+      "dev-test-tau/fold4_room16_mix006",
+      "dev-test-tau/fold4_room16_mix007",
+      "dev-test-tau/fold4_room16_mix008",
+      "dev-test-tau/fold4_room16_mix009",
+      "dev-test-tau/fold4_room16_mix010",
+      "dev-test-tau/fold4_room16_mix011",
+      "dev-test-tau/fold4_room16_mix012",
+      "dev-test-tau/fold4_room16_mix013",
+      "dev-test-tau/fold4_room16_mix014",
+      "dev-test-tau/fold4_room2_mix001",
+      "dev-test-tau/fold4_room2_mix002",
+      "dev-test-tau/fold4_room2_mix003",
+      "dev-test-tau/fold4_room2_mix004",
+      "dev-test-tau/fold4_room2_mix005",
+      "dev-test-tau/fold4_room2_mix006",
+      "dev-test-tau/fold4_room8_mix001",
+      "dev-test-tau/fold4_room8_mix002",
+      "dev-test-tau/fold4_room8_mix003",
+      "dev-test-tau/fold4_room8_mix004",
+      "dev-test-tau/fold4_room8_mix005",
+      "dev-test-tau/fold4_room8_mix006",
+      "dev-test-tau/fold4_room8_mix007",
+      "dev-test-tau/fold4_room8_mix008",
+      "dev-test-tau/fold4_room8_mix009",
+      "dev-train-sony/fold3_room21_mix013",
+      "dev-train-sony/fold3_room21_mix014",
+      "dev-train-sony/fold3_room21_mix015",
+      "dev-train-sony/fold3_room21_mix016",
+      "dev-train-sony/fold3_room21_mix017",
+      "dev-train-sony/fold3_room21_mix018",
+      "dev-train-sony/fold3_room21_mix019",
+      "dev-train-sony/fold3_room21_mix020",
+      "dev-train-sony/fold3_room21_mix021",
+      "dev-train-sony/fold3_room21_mix022",
+      "dev-train-sony/fold3_room21_mix023",
+      "dev-train-sony/fold3_room21_mix024",
+      "dev-train-sony/fold3_room21_mix025",
+      "dev-train-sony/fold3_room21_mix026",
+      "dev-train-sony/fold3_room21_mix027",
+      "dev-train-sony/fold3_room21_mix028",
+      "dev-train-sony/fold3_room21_mix029",
+      "dev-train-sony/fold3_room22_mix001",
+      "dev-train-sony/fold3_room22_mix002",
+      "dev-train-sony/fold3_room22_mix003",
+      "dev-train-sony/fold3_room22_mix004",
+      "dev-train-sony/fold3_room22_mix005",
+      "dev-train-sony/fold3_room22_mix006",
+      "dev-train-sony/fold3_room22_mix007",
+      "dev-train-sony/fold3_room22_mix008",
+      "dev-train-sony/fold3_room22_mix009",
+      "dev-train-sony/fold3_room22_mix010",
+      "dev-train-sony/fold3_room22_mix011",
+      "dev-train-tau/fold3_room12_mix001",
+      "dev-train-tau/fold3_room12_mix002",
+      "dev-train-tau/fold3_room12_mix003",
+      "dev-train-tau/fold3_room12_mix004",
+      "dev-train-tau/fold3_room12_mix005",
+      "dev-train-tau/fold3_room12_mix006",
+      "dev-train-tau/fold3_room12_mix007",
+      "dev-train-tau/fold3_room12_mix008",
+      "dev-train-tau/fold3_room12_mix009",
+      "dev-train-tau/fold3_room12_mix010",
+      "dev-train-tau/fold3_room13_mix001",
+      "dev-train-tau/fold3_room13_mix002",
+      "dev-train-tau/fold3_room13_mix003",
+      "dev-train-tau/fold3_room13_mix004",
+      "dev-train-tau/fold3_room13_mix005",
+      "dev-train-tau/fold3_room13_mix006",
+      "dev-train-tau/fold3_room13_mix007",
+      "dev-train-tau/fold3_room13_mix008",
+      "dev-train-tau/fold3_room13_mix009",
+      "dev-train-tau/fold3_room14_mix001",
+      "dev-train-tau/fold3_room14_mix002",
+      "dev-train-tau/fold3_room14_mix003",
+      "dev-train-tau/fold3_room14_mix004",
+      "dev-train-tau/fold3_room4_mix001",
+      "dev-train-tau/fold3_room4_mix004",
+      "dev-train-tau/fold3_room4_mix005",
+      "dev-train-tau/fold3_room4_mix006",
+      "dev-train-tau/fold3_room4_mix007",
+      "dev-train-tau/fold3_room4_mix008",
+      "dev-train-tau/fold3_room6_mix001",
+      "dev-train-tau/fold3_room6_mix002",
+      "dev-train-tau/fold3_room6_mix003",
+      "dev-train-tau/fold3_room6_mix004",
+      "dev-train-tau/fold3_room6_mix005",
+      "dev-train-tau/fold3_room6_mix006",
+      "dev-train-tau/fold3_room6_mix007",
+      "dev-train-tau/fold3_room7_mix001",
+      "dev-train-tau/fold3_room7_mix002",
+      "dev-train-tau/fold3_room7_mix003",
+      "dev-train-tau/fold3_room7_mix004",
+      "dev-train-tau/fold3_room7_mix005",
+      "dev-train-tau/fold3_room7_mix006",
+      "dev-train-tau/fold3_room9_mix001",
+      "dev-train-tau/fold3_room9_mix002",
+      "dev-train-tau/fold3_room9_mix003",
+      "dev-train-tau/fold3_room9_mix004",
+      "dev-train-tau/fold3_room9_mix005",
+      "dev-train-tau/fold3_room9_mix006",
+      "dev-train-tau/fold3_room9_mix007",
+      "dev-train-tau/fold3_room9_mix008"
+    ],
+    "excluded_sequences": [
+      "dev-train-sony/fold3_room21_mix001",
+      "dev-train-sony/fold3_room21_mix002",
+      "dev-train-sony/fold3_room21_mix003",
+      "dev-train-sony/fold3_room21_mix004",
+      "dev-train-sony/fold3_room21_mix005",
+      "dev-train-sony/fold3_room21_mix006",
+      "dev-train-sony/fold3_room21_mix007",
+      "dev-train-sony/fold3_room21_mix008",
+      "dev-train-sony/fold3_room21_mix009",
+      "dev-train-sony/fold3_room21_mix010",
+      "dev-train-sony/fold3_room21_mix011",
+      "dev-train-sony/fold3_room21_mix012"
+    ],
+    "visual_cache_root": "/home/wanghuayang/code/av_seld/data/visual_cache_embedding"
+  },
+  "effective_sequences": 156,
+  "effective_split_counts": {
+    "train": 78,
+    "test": 78
+  },
+  "excluded_split_counts": {
+    "train": 12,
+    "test": 0
+  },
+  "checks": {
+    "require_video": true,
+    "require_visual_cache": true,
+    "use_audio_cache": true,
+    "use_visual_cache": true,
+    "fps": 10,
+    "audio_expected_shape_tail": [
+      64,
+      22
+    ],
+    "visual_expected_embedding_dim": 96,
+    "label_expected_dense_shape": [
+      96,
+      13,
+      45,
+      90
+    ]
+  },
+  "summary": {
+    "missing_audio_cache": 0,
+    "missing_visual_cache": 0,
+    "missing_label_cache": 0,
+    "shape_failures": 0,
+    "non_finite_failures": 0,
+    "alignment_warnings": 89
+  },
+  "samples": [
+    {
+      "sequence": "dev-train-sony/fold3_room21_mix013",
+      "expected_frames_from_audio_duration": 650,
+      "max_label_frame_plus_one": 650,
+      "audio_cache": "/home/wanghuayang/code/av_seld/data/audio_cache/dev-train-sony/fold3_room21_mix013.pt",
+      "visual_cache": "/home/wanghuayang/code/av_seld/data/visual_cache_embedding/dev-train-sony/fold3_room21_mix013.pt",
+      "label_cache": "/home/wanghuayang/code/av_seld/data/label_cache_sparse/dev-train-sony/fold3_room21_mix013_mp384.pt",
+      "audio": {
+        "shape": [
+          650,
+          64,
+          22
+        ],
+        "dtype": "torch.float32",
+        "finite": true,
+        "finite_sampled": true,
+        "finite_checked_elements": 500000,
+        "num_nan": null,
+        "num_inf": null,
+        "min": -0.98681640625,
+        "max": 1.4228515625,
+        "mean": 0.09086214005947113
+      },
+      "visual_embedding": {
+        "shape": [
+          96,
+          96
+        ],
+        "dtype": "torch.float32",
+        "finite": true,
+        "finite_sampled": false,
+        "finite_checked_elements": 9216,
+        "num_nan": 0,
+        "num_inf": 0,
+        "min": 0.0,
+        "max": 0.5537109375,
+        "mean": 0.04633963853120804
+      },
+      "visual_mask_valid_frames_in_first_chunk": 96,
+      "label_cache_frames": {
+        "min_frame": 2,
+        "max_frame": 649,
+        "num_instances": 1314,
+        "points": {
+          "shape": [
+            436594,
+            3
+          ],
+          "dtype": "torch.float32",
+          "finite": true,
+          "finite_sampled": true,
+          "finite_checked_elements": 500000,
+          "num_nan": null,
+          "num_inf": null,
+          "min": 0.2354736328125,
+          "max": 358.0,
+          "mean": 92.44403839111328
+        }
+      },
+      "label_dense": {
+        "activity": {
+          "shape": [
+            96,
+            13
+          ],
+          "dtype": "torch.float32",
+          "finite": true,
+          "finite_sampled": false,
+          "finite_checked_elements": 1248,
+          "num_nan": 0,
+          "num_inf": 0,
+          "min": 0.0,
+          "max": 1.0,
+          "mean": 0.12820513546466827
+        },
+        "energy": {
+          "shape": [
+            96,
+            13,
+            45,
+            90
+          ],
+          "dtype": "torch.float32",
+          "finite": true,
+          "finite_sampled": true,
+          "finite_checked_elements": 500000,
+          "num_nan": null,
+          "num_inf": null,
+          "min": 0.0,
+          "max": 0.7734375,
+          "mean": 0.0005018727970309556
+        },
+        "peak": {
+          "shape": [
+            96,
+            13,
+            45,
+            90
+          ],
+          "dtype": "torch.float32",
+          "finite": true,
+          "finite_sampled": true,
+          "finite_checked_elements": 500000,
+          "num_nan": null,
+          "num_inf": null,
+          "min": 0.0,
+          "max": 1.0,
+          "mean": 4.400000034365803e-05
+        },
+        "distance": {
+          "shape": [
+            96,
+            13,
+            45,
+            90
+          ],
+          "dtype": "torch.float32",
+          "finite": true,
+          "finite_sampled": true,
+          "finite_checked_elements": 500000,
+          "num_nan": null,
+          "num_inf": null,
+          "min": 0.0,
+          "max": 0.4300000071525574,
+          "mean": 0.0004974000039510429
+        },
+        "distance_mask": {
+          "shape": [
+            96,
+            13,
+            45,
+            90
+          ],
+          "dtype": "torch.float32",
+          "finite": true,
+          "finite_sampled": true,
+          "finite_checked_elements": 500000,
+          "num_nan": null,
+          "num_inf": null,
+          "min": 0.0,
+          "max": 1.0,
+          "mean": 0.001551999943330884
+        }
+      }
+    },
+    {
+      "sequence": "dev-train-sony/fold3_room21_mix014",
+      "expected_frames_from_audio_duration": 680,
+      "max_label_frame_plus_one": 680,
+      "audio_cache": "/home/wanghuayang/code/av_seld/data/audio_cache/dev-train-sony/fold3_room21_mix014.pt",
+      "visual_cache": "/home/wanghuayang/code/av_seld/data/visual_cache_embedding/dev-train-sony/fold3_room21_mix014.pt",
+      "label_cache": "/home/wanghuayang/code/av_seld/data/label_cache_sparse/dev-train-sony/fold3_room21_mix014_mp384.pt",
+      "audio": {
+        "shape": [
+          680,
+          64,
+          22
+        ],
+        "dtype": "torch.float32",
+        "finite": true,
+        "finite_sampled": true,
+        "finite_checked_elements": 500000,
+        "num_nan": null,
+        "num_inf": null,
+        "min": -0.98486328125,
+        "max": 1.21484375,
+        "mean": 0.08804010599851608
+      },
+      "visual_embedding": {
+        "shape": [
+          96,
+          96
+        ],
+        "dtype": "torch.float32",
+        "finite": true,
+        "finite_sampled": false,
+        "finite_checked_elements": 9216,
+        "num_nan": 0,
+        "num_inf": 0,
+        "min": 0.0,
+        "max": 0.544921875,
+        "mean": 0.04917147010564804
+      },
+      "visual_mask_valid_frames_in_first_chunk": 96,
+      "label_cache_frames": {
+        "min_frame": 2,
+        "max_frame": 679,
+        "num_instances": 1349,
+        "points": {
+          "shape": [
+            449990,
+            3
+          ],
+          "dtype": "torch.float32",
+          "finite": true,
+          "finite_sampled": true,
+          "finite_checked_elements": 500000,
+          "num_nan": null,
+          "num_inf": null,
+          "min": 0.2210693359375,
+          "max": 358.0,
+          "mean": 108.45488739013672
+        }
+      },
+      "label_dense": {
+        "activity": {
+          "shape": [
+            96,
+            13
+          ],
+          "dtype": "torch.float32",
+          "finite": true,
+          "finite_sampled": false,
+          "finite_checked_elements": 1248,
+          "num_nan": 0,
+          "num_inf": 0,
+          "min": 0.0,
+          "max": 1.0,
+          "mean": 0.12660256028175354
+        },
+        "energy": {
+          "shape": [
+            96,
+            13,
+            45,
+            90
+          ],
+          "dtype": "torch.float32",
+          "finite": true,
+          "finite_sampled": true,
+          "finite_checked_elements": 500000,
+          "num_nan": null,
+          "num_inf": null,
+          "min": 0.0,
+          "max": 0.9560546875,
+          "mean": 0.0009869338246062398
+        },
+        "peak": {
+          "shape": [
+            96,
+            13,
+            45,
+            90
+          ],
+          "dtype": "torch.float32",
+          "finite": true,
+          "finite_sampled": true,
+          "finite_checked_elements": 500000,
+          "num_nan": null,
+          "num_inf": null,
+          "min": 0.0,
+          "max": 1.0,
+          "mean": 0.00015199999324977398
+        },
+        "distance": {
+          "shape": [
+            96,
+            13,
+            45,
+            90
+          ],
+          "dtype": "torch.float32",
+          "finite": true,
+          "finite_sampled": true,
+          "finite_checked_elements": 500000,
+          "num_nan": null,
+          "num_inf": null,
+          "min": 0.0,
+          "max": 0.4519999921321869,
+          "mean": 0.0008572199731133878
+        },
+        "distance_mask": {
+          "shape": [
+            96,
+            13,
+            45,
+            90
+          ],
+          "dtype": "torch.float32",
+          "finite": true,
+          "finite_sampled": true,
+          "finite_checked_elements": 500000,
+          "num_nan": null,
+          "num_inf": null,
+          "min": 0.0,
+          "max": 1.0,
+          "mean": 0.002266000024974346
+        }
+      }
+    },
+    {
+      "sequence": "dev-train-sony/fold3_room21_mix015",
+      "expected_frames_from_audio_duration": 1137,
+      "max_label_frame_plus_one": 1137,
+      "audio_cache": "/home/wanghuayang/code/av_seld/data/audio_cache/dev-train-sony/fold3_room21_mix015.pt",
+      "visual_cache": "/home/wanghuayang/code/av_seld/data/visual_cache_embedding/dev-train-sony/fold3_room21_mix015.pt",
+      "label_cache": "/home/wanghuayang/code/av_seld/data/label_cache_sparse/dev-train-sony/fold3_room21_mix015_mp384.pt",
+      "audio": {
+        "shape": [
+          1137,
+          64,
+          22
+        ],
+        "dtype": "torch.float32",
+        "finite": true,
+        "finite_sampled": true,
+        "finite_checked_elements": 500000,
+        "num_nan": null,
+        "num_inf": null,
+        "min": -0.98388671875,
+        "max": 1.5263671875,
+        "mean": 0.08019430935382843
+      },
+      "visual_embedding": {
+        "shape": [
+          96,
+          96
+        ],
+        "dtype": "torch.float32",
+        "finite": true,
+        "finite_sampled": false,
+        "finite_checked_elements": 9216,
+        "num_nan": 0,
+        "num_inf": 0,
+        "min": 0.0,
+        "max": 0.5830078125,
+        "mean": 0.046829916536808014
+      },
+      "visual_mask_valid_frames_in_first_chunk": 96,
+      "label_cache_frames": {
+        "min_frame": 2,
+        "max_frame": 1136,
+        "num_instances": 2057,
+        "points": {
+          "shape": [
+            667656,
+            3
+          ],
+          "dtype": "torch.float32",
+          "finite": true,
+          "finite_sampled": true,
+          "finite_checked_elements": 500000,
+          "num_nan": null,
+          "num_inf": null,
+          "min": 0.2354736328125,
+          "max": 358.0,
+          "mean": 79.10848236083984
+        }
+      },
+      "label_dense": {
+        "activity": {
+          "shape": [
+            96,
+            13
+          ],
+          "dtype": "torch.float32",
+          "finite": true,
+          "finite_sampled": false,
+          "finite_checked_elements": 1248,
+          "num_nan": 0,
+          "num_inf": 0,
+          "min": 0.0,
+          "max": 1.0,
+          "mean": 0.11057692021131516
+        },
+        "energy": {
+          "shape": [
+            96,
+            13,
+            45,
+            90
+          ],
+          "dtype": "torch.float32",
+          "finite": true,
+          "finite_sampled": true,
+          "finite_checked_elements": 500000,
+          "num_nan": null,
+          "num_inf": null,
+          "min": 0.0,
+          "max": 0.8544921875,
+          "mean": 0.0005289443070068955
+        },
+        "peak": {
+          "shape": [
+            96,
+            13,
+            45,
+            90
+          ],
+          "dtype": "torch.float32",
+          "finite": true,
+          "finite_sampled": true,
+          "finite_checked_elements": 500000,
+          "num_nan": null,
+          "num_inf": null,
+          "min": 0.0,
+          "max": 1.0,
+          "mean": 3.600000127335079e-05
+        },
+        "distance": {
+          "shape": [
+            96,
+            13,
+            45,
+            90
+          ],
+          "dtype": "torch.float32",
+          "finite": true,
+          "finite_sampled": true,
+          "finite_checked_elements": 500000,
+          "num_nan": null,
+          "num_inf": null,
+          "min": 0.0,
+          "max": 0.4519999921321869,
+          "mean": 0.0005911079351790249
+        },
+        "distance_mask": {
+          "shape": [
+            96,
+            13,
+            45,
+            90
+          ],
+          "dtype": "torch.float32",
+          "finite": true,
+          "finite_sampled": true,
+          "finite_checked_elements": 500000,
+          "num_nan": null,
+          "num_inf": null,
+          "min": 0.0,
+          "max": 1.0,
+          "mean": 0.0015620000194758177
+        }
+      }
+    },
+    {
+      "sequence": "dev-train-sony/fold3_room21_mix016",
+      "expected_frames_from_audio_duration": 752,
+      "max_label_frame_plus_one": 738,
+      "audio_cache": "/home/wanghuayang/code/av_seld/data/audio_cache/dev-train-sony/fold3_room21_mix016.pt",
+      "visual_cache": "/home/wanghuayang/code/av_seld/data/visual_cache_embedding/dev-train-sony/fold3_room21_mix016.pt",
+      "label_cache": "/home/wanghuayang/code/av_seld/data/label_cache_sparse/dev-train-sony/fold3_room21_mix016_mp384.pt",
+      "audio": {
+        "shape": [
+          752,
+          64,
+          22
+        ],
+        "dtype": "torch.float32",
+        "finite": true,
+        "finite_sampled": true,
+        "finite_checked_elements": 500000,
+        "num_nan": null,
+        "num_inf": null,
+        "min": -0.9619140625,
+        "max": 1.2109375,
+        "mean": 0.0835888460278511
+      },
+      "visual_embedding": {
+        "shape": [
+          96,
+          96
+        ],
+        "dtype": "torch.float32",
+        "finite": true,
+        "finite_sampled": false,
+        "finite_checked_elements": 9216,
+        "num_nan": 0,
+        "num_inf": 0,
+        "min": 0.0,
+        "max": 0.501953125,
+        "mean": 0.056523554027080536
+      },
+      "visual_mask_valid_frames_in_first_chunk": 96,
+      "label_cache_frames": {
+        "min_frame": 2,
+        "max_frame": 737,
+        "num_instances": 590,
+        "points": {
+          "shape": [
+            187020,
+            3
+          ],
+          "dtype": "torch.float32",
+          "finite": true,
+          "finite_sampled": true,
+          "finite_checked_elements": 500000,
+          "num_nan": null,
+          "num_inf": null,
+          "min": 0.2354736328125,
+          "max": 358.0,
+          "mean": 84.01080322265625
+        }
+      },
+      "label_dense": {
+        "activity": {
+          "shape": [
+            96,
+            13
+          ],
+          "dtype": "torch.float32",
+          "finite": true,
+          "finite_sampled": false,
+          "finite_checked_elements": 1248,
+          "num_nan": 0,
+          "num_inf": 0,
+          "min": 0.0,
+          "max": 1.0,
+          "mean": 0.048878204077482224
+        },
+        "energy": {
+          "shape": [
+            96,
+            13,
+            45,
+            90
+          ],
+          "dtype": "torch.float32",
+          "finite": true,
+          "finite_sampled": true,
+          "finite_checked_elements": 500000,
+          "num_nan": null,
+          "num_inf": null,
+          "min": 0.0,
+          "max": 0.6728515625,
+          "mean": 0.00030977075221017003
+        },
+        "peak": {
+          "shape": [
+            96,
+            13,
+            45,
+            90
+          ],
+          "dtype": "torch.float32",
+          "finite": true,
+          "finite_sampled": true,
+          "finite_checked_elements": 500000,
+          "num_nan": null,
+          "num_inf": null,
+          "min": 0.0,
+          "max": 1.0,
+          "mean": 3.9999998989515007e-05
+        },
+        "distance": {
+          "shape": [
+            96,
+            13,
+            45,
+            90
+          ],
+          "dtype": "torch.float32",
+          "finite": true,
+          "finite_sampled": true,
+          "finite_checked_elements": 500000,
+          "num_nan": null,
+          "num_inf": null,
+          "min": 0.0,
+          "max": 0.30000001192092896,
+          "mean": 0.00023886798589956015
+        },
+        "distance_mask": {
+          "shape": [
+            96,
+            13,
+            45,
+            90
+          ],
+          "dtype": "torch.float32",
+          "finite": true,
+          "finite_sampled": true,
+          "finite_checked_elements": 500000,
+          "num_nan": null,
+          "num_inf": null,
+          "min": 0.0,
+          "max": 1.0,
+          "mean": 0.000901999999769032
+        }
+      }
+    },
+    {
+      "sequence": "dev-train-sony/fold3_room21_mix017",
+      "expected_frames_from_audio_duration": 1297,
+      "max_label_frame_plus_one": 1320,
+      "audio_cache": "/home/wanghuayang/code/av_seld/data/audio_cache/dev-train-sony/fold3_room21_mix017.pt",
+      "visual_cache": "/home/wanghuayang/code/av_seld/data/visual_cache_embedding/dev-train-sony/fold3_room21_mix017.pt",
+      "label_cache": "/home/wanghuayang/code/av_seld/data/label_cache_sparse/dev-train-sony/fold3_room21_mix017_mp384.pt",
+      "audio": {
+        "shape": [
+          1297,
+          64,
+          22
+        ],
+        "dtype": "torch.float32",
+        "finite": true,
+        "finite_sampled": true,
+        "finite_checked_elements": 500000,
+        "num_nan": null,
+        "num_inf": null,
+        "min": -0.97705078125,
+        "max": 1.6044921875,
+        "mean": 0.08194725960493088
+      },
+      "visual_embedding": {
+        "shape": [
+          96,
+          96
+        ],
+        "dtype": "torch.float32",
+        "finite": true,
+        "finite_sampled": false,
+        "finite_checked_elements": 9216,
+        "num_nan": 0,
+        "num_inf": 0,
+        "min": 0.0,
+        "max": 0.52197265625,
+        "mean": 0.045011766254901886
+      },
+      "visual_mask_valid_frames_in_first_chunk": 96,
+      "label_cache_frames": {
+        "min_frame": 2,
+        "max_frame": 1319,
+        "num_instances": 2417,
+        "points": {
+          "shape": [
+            794660,
+            3
+          ],
+          "dtype": "torch.float32",
+          "finite": true,
+          "finite_sampled": true,
+          "finite_checked_elements": 500000,
+          "num_nan": null,
+          "num_inf": null,
+          "min": 0.2354736328125,
+          "max": 358.0,
+          "mean": 93.86607360839844
+        }
+      },
+      "label_dense": {
+        "activity": {
+          "shape": [
+            96,
+            13
+          ],
+          "dtype": "torch.float32",
+          "finite": true,
+          "finite_sampled": false,
+          "finite_checked_elements": 1248,
+          "num_nan": 0,
+          "num_inf": 0,
+          "min": 0.0,
+          "max": 1.0,
+          "mean": 0.08894230425357819
+        },
+        "energy": {
+          "shape": [
+            96,
+            13,
+            45,
+            90
+          ],
+          "dtype": "torch.float32",
+          "finite": true,
+          "finite_sampled": true,
+          "finite_checked_elements": 500000,
+          "num_nan": null,
+          "num_inf": null,
+          "min": 0.0,
+          "max": 0.84033203125,
+          "mean": 0.0005390837322920561
+        },
+        "peak": {
+          "shape": [
+            96,
+            13,
+            45,
+            90
+          ],
+          "dtype": "torch.float32",
+          "finite": true,
+          "finite_sampled": true,
+          "finite_checked_elements": 500000,
+          "num_nan": null,
+          "num_inf": null,
+          "min": 0.0,
+          "max": 1.0,
+          "mean": 2.5999999706982635e-05
+        },
+        "distance": {
+          "shape": [
+            96,
+            13,
+            45,
+            90
+          ],
+          "dtype": "torch.float32",
+          "finite": true,
+          "finite_sampled": true,
+          "finite_checked_elements": 500000,
+          "num_nan": null,
+          "num_inf": null,
+          "min": 0.0,
+          "max": 0.4059999883174896,
+          "mean": 0.00048437202349305153
+        },
+        "distance_mask": {
+          "shape": [
+            96,
+            13,
+            45,
+            90
+          ],
+          "dtype": "torch.float32",
+          "finite": true,
+          "finite_sampled": true,
+          "finite_checked_elements": 500000,
+          "num_nan": null,
+          "num_inf": null,
+          "min": 0.0,
+          "max": 1.0,
+          "mean": 0.0015439999988302588
+        }
+      }
+    }
+  ],
+  "failures": [],
+  "warnings": [
+    {
+      "sequence": "dev-train-sony/fold3_room21_mix017",
+      "kind": "label_extends_beyond_audio",
+      "message": "max_label_frame=1319, expected_audio_frames=1297; dataset crops use the audio/cache overlap and ignore label-only tail frames"
+    },
+    {
+      "sequence": "dev-train-sony/fold3_room21_mix022",
+      "kind": "label_extends_beyond_audio",
+      "message": "max_label_frame=1739, expected_audio_frames=1297; dataset crops use the audio/cache overlap and ignore label-only tail frames"
+    },
+    {
+      "sequence": "dev-train-sony/fold3_room21_mix025",
+      "kind": "label_extends_beyond_audio",
+      "message": "max_label_frame=2429, expected_audio_frames=1297; dataset crops use the audio/cache overlap and ignore label-only tail frames"
+    },
+    {
+      "sequence": "dev-train-sony/fold3_room21_mix026",
+      "kind": "label_extends_beyond_audio",
+      "message": "max_label_frame=2596, expected_audio_frames=1297; dataset crops use the audio/cache overlap and ignore label-only tail frames"
+    },
+    {
+      "sequence": "dev-train-sony/fold3_room21_mix029",
+      "kind": "label_extends_beyond_audio",
+      "message": "max_label_frame=2060, expected_audio_frames=1297; dataset crops use the audio/cache overlap and ignore label-only tail frames"
+    },
+    {
+      "sequence": "dev-train-sony/fold3_room22_mix005",
+      "kind": "label_extends_beyond_audio",
+      "message": "max_label_frame=1334, expected_audio_frames=1297; dataset crops use the audio/cache overlap and ignore label-only tail frames"
+    },
+    {
+      "sequence": "dev-train-sony/fold3_room22_mix010",
+      "kind": "label_extends_beyond_audio",
+      "message": "max_label_frame=2249, expected_audio_frames=1297; dataset crops use the audio/cache overlap and ignore label-only tail frames"
+    },
+    {
+      "sequence": "dev-train-sony/fold3_room22_mix011",
+      "kind": "label_extends_beyond_audio",
+      "message": "max_label_frame=1840, expected_audio_frames=1297; dataset crops use the audio/cache overlap and ignore label-only tail frames"
+    },
+    {
+      "sequence": "dev-train-tau/fold3_room12_mix001",
+      "kind": "label_extends_beyond_audio",
+      "message": "max_label_frame=2523, expected_audio_frames=1311; dataset crops use the audio/cache overlap and ignore label-only tail frames"
+    },
+    {
+      "sequence": "dev-train-tau/fold3_room12_mix002",
+      "kind": "label_extends_beyond_audio",
+      "message": "max_label_frame=2229, expected_audio_frames=1311; dataset crops use the audio/cache overlap and ignore label-only tail frames"
+    },
+    {
+      "sequence": "dev-train-tau/fold3_room12_mix003",
+      "kind": "label_extends_beyond_audio",
+      "message": "max_label_frame=3533, expected_audio_frames=1311; dataset crops use the audio/cache overlap and ignore label-only tail frames"
+    },
+    {
+      "sequence": "dev-train-tau/fold3_room12_mix004",
+      "kind": "label_extends_beyond_audio",
+      "message": "max_label_frame=3335, expected_audio_frames=1311; dataset crops use the audio/cache overlap and ignore label-only tail frames"
+    },
+    {
+      "sequence": "dev-train-tau/fold3_room12_mix006",
+      "kind": "label_extends_beyond_audio",
+      "message": "max_label_frame=1527, expected_audio_frames=1311; dataset crops use the audio/cache overlap and ignore label-only tail frames"
+    },
+    {
+      "sequence": "dev-train-tau/fold3_room12_mix007",
+      "kind": "label_extends_beyond_audio",
+      "message": "max_label_frame=2451, expected_audio_frames=1311; dataset crops use the audio/cache overlap and ignore label-only tail frames"
+    },
+    {
+      "sequence": "dev-train-tau/fold3_room12_mix008",
+      "kind": "label_extends_beyond_audio",
+      "message": "max_label_frame=2433, expected_audio_frames=1311; dataset crops use the audio/cache overlap and ignore label-only tail frames"
+    },
+    {
+      "sequence": "dev-train-tau/fold3_room12_mix010",
+      "kind": "label_extends_beyond_audio",
+      "message": "max_label_frame=1859, expected_audio_frames=1311; dataset crops use the audio/cache overlap and ignore label-only tail frames"
+    },
+    {
+      "sequence": "dev-train-tau/fold3_room13_mix001",
+      "kind": "label_extends_beyond_audio",
+      "message": "max_label_frame=2581, expected_audio_frames=1311; dataset crops use the audio/cache overlap and ignore label-only tail frames"
+    },
+    {
+      "sequence": "dev-train-tau/fold3_room13_mix002",
+      "kind": "label_extends_beyond_audio",
+      "message": "max_label_frame=2892, expected_audio_frames=1311; dataset crops use the audio/cache overlap and ignore label-only tail frames"
+    },
+    {
+      "sequence": "dev-train-tau/fold3_room13_mix003",
+      "kind": "label_extends_beyond_audio",
+      "message": "max_label_frame=2018, expected_audio_frames=1311; dataset crops use the audio/cache overlap and ignore label-only tail frames"
+    },
+    {
+      "sequence": "dev-train-tau/fold3_room13_mix004",
+      "kind": "label_extends_beyond_audio",
+      "message": "max_label_frame=1508, expected_audio_frames=1297; dataset crops use the audio/cache overlap and ignore label-only tail frames"
+    },
+    {
+      "sequence": "dev-train-tau/fold3_room13_mix006",
+      "kind": "label_extends_beyond_audio",
+      "message": "max_label_frame=3055, expected_audio_frames=1311; dataset crops use the audio/cache overlap and ignore label-only tail frames"
+    },
+    {
+      "sequence": "dev-train-tau/fold3_room13_mix007",
+      "kind": "label_extends_beyond_audio",
+      "message": "max_label_frame=2428, expected_audio_frames=1297; dataset crops use the audio/cache overlap and ignore label-only tail frames"
+    },
+    {
+      "sequence": "dev-train-tau/fold3_room13_mix008",
+      "kind": "label_extends_beyond_audio",
+      "message": "max_label_frame=2348, expected_audio_frames=1297; dataset crops use the audio/cache overlap and ignore label-only tail frames"
+    },
+    {
+      "sequence": "dev-train-tau/fold3_room13_mix009",
+      "kind": "label_extends_beyond_audio",
+      "message": "max_label_frame=3866, expected_audio_frames=1297; dataset crops use the audio/cache overlap and ignore label-only tail frames"
+    },
+    {
+      "sequence": "dev-train-tau/fold3_room4_mix004",
+      "kind": "label_extends_beyond_audio",
+      "message": "max_label_frame=1478, expected_audio_frames=1297; dataset crops use the audio/cache overlap and ignore label-only tail frames"
+    },
+    {
+      "sequence": "dev-train-tau/fold3_room4_mix006",
+      "kind": "label_extends_beyond_audio",
+      "message": "max_label_frame=1764, expected_audio_frames=1297; dataset crops use the audio/cache overlap and ignore label-only tail frames"
+    },
+    {
+      "sequence": "dev-train-tau/fold3_room4_mix007",
+      "kind": "label_extends_beyond_audio",
+      "message": "max_label_frame=2219, expected_audio_frames=1297; dataset crops use the audio/cache overlap and ignore label-only tail frames"
+    },
+    {
+      "sequence": "dev-train-tau/fold3_room4_mix008",
+      "kind": "label_extends_beyond_audio",
+      "message": "max_label_frame=1613, expected_audio_frames=1297; dataset crops use the audio/cache overlap and ignore label-only tail frames"
+    },
+    {
+      "sequence": "dev-train-tau/fold3_room6_mix001",
+      "kind": "label_extends_beyond_audio",
+      "message": "max_label_frame=2169, expected_audio_frames=1297; dataset crops use the audio/cache overlap and ignore label-only tail frames"
+    },
+    {
+      "sequence": "dev-train-tau/fold3_room6_mix002",
+      "kind": "label_extends_beyond_audio",
+      "message": "max_label_frame=2549, expected_audio_frames=1297; dataset crops use the audio/cache overlap and ignore label-only tail frames"
+    },
+    {
+      "sequence": "dev-train-tau/fold3_room6_mix003",
+      "kind": "label_extends_beyond_audio",
+      "message": "max_label_frame=3184, expected_audio_frames=1297; dataset crops use the audio/cache overlap and ignore label-only tail frames"
+    },
+    {
+      "sequence": "dev-train-tau/fold3_room6_mix004",
+      "kind": "label_extends_beyond_audio",
+      "message": "max_label_frame=2869, expected_audio_frames=1297; dataset crops use the audio/cache overlap and ignore label-only tail frames"
+    },
+    {
+      "sequence": "dev-train-tau/fold3_room6_mix005",
+      "kind": "label_extends_beyond_audio",
+      "message": "max_label_frame=2704, expected_audio_frames=1297; dataset crops use the audio/cache overlap and ignore label-only tail frames"
+    },
+    {
+      "sequence": "dev-train-tau/fold3_room6_mix007",
+      "kind": "label_extends_beyond_audio",
+      "message": "max_label_frame=2094, expected_audio_frames=1297; dataset crops use the audio/cache overlap and ignore label-only tail frames"
+    },
+    {
+      "sequence": "dev-train-tau/fold3_room7_mix001",
+      "kind": "label_extends_beyond_audio",
+      "message": "max_label_frame=1469, expected_audio_frames=1297; dataset crops use the audio/cache overlap and ignore label-only tail frames"
+    },
+    {
+      "sequence": "dev-train-tau/fold3_room7_mix002",
+      "kind": "label_extends_beyond_audio",
+      "message": "max_label_frame=3214, expected_audio_frames=1297; dataset crops use the audio/cache overlap and ignore label-only tail frames"
+    },
+    {
+      "sequence": "dev-train-tau/fold3_room7_mix003",
+      "kind": "label_extends_beyond_audio",
+      "message": "max_label_frame=2144, expected_audio_frames=1297; dataset crops use the audio/cache overlap and ignore label-only tail frames"
+    },
+    {
+      "sequence": "dev-train-tau/fold3_room7_mix004",
+      "kind": "label_extends_beyond_audio",
+      "message": "max_label_frame=3244, expected_audio_frames=1297; dataset crops use the audio/cache overlap and ignore label-only tail frames"
+    },
+    {
+      "sequence": "dev-train-tau/fold3_room7_mix005",
+      "kind": "label_extends_beyond_audio",
+      "message": "max_label_frame=2549, expected_audio_frames=1297; dataset crops use the audio/cache overlap and ignore label-only tail frames"
+    },
+    {
+      "sequence": "dev-train-tau/fold3_room7_mix006",
+      "kind": "label_extends_beyond_audio",
+      "message": "max_label_frame=3334, expected_audio_frames=1297; dataset crops use the audio/cache overlap and ignore label-only tail frames"
+    },
+    {
+      "sequence": "dev-train-tau/fold3_room9_mix001",
+      "kind": "label_extends_beyond_audio",
+      "message": "max_label_frame=1754, expected_audio_frames=1297; dataset crops use the audio/cache overlap and ignore label-only tail frames"
+    },
+    {
+      "sequence": "dev-train-tau/fold3_room9_mix002",
+      "kind": "label_extends_beyond_audio",
+      "message": "max_label_frame=1624, expected_audio_frames=1297; dataset crops use the audio/cache overlap and ignore label-only tail frames"
+    },
+    {
+      "sequence": "dev-train-tau/fold3_room9_mix003",
+      "kind": "label_extends_beyond_audio",
+      "message": "max_label_frame=1609, expected_audio_frames=1297; dataset crops use the audio/cache overlap and ignore label-only tail frames"
+    },
+    {
+      "sequence": "dev-train-tau/fold3_room9_mix004",
+      "kind": "label_extends_beyond_audio",
+      "message": "max_label_frame=1414, expected_audio_frames=1297; dataset crops use the audio/cache overlap and ignore label-only tail frames"
+    },
+    {
+      "sequence": "dev-train-tau/fold3_room9_mix005",
+      "kind": "label_extends_beyond_audio",
+      "message": "max_label_frame=2249, expected_audio_frames=1297; dataset crops use the audio/cache overlap and ignore label-only tail frames"
+    },
+    {
+      "sequence": "dev-train-tau/fold3_room9_mix006",
+      "kind": "label_extends_beyond_audio",
+      "message": "max_label_frame=1454, expected_audio_frames=1297; dataset crops use the audio/cache overlap and ignore label-only tail frames"
+    },
+    {
+      "sequence": "dev-train-tau/fold3_room9_mix007",
+      "kind": "label_extends_beyond_audio",
+      "message": "max_label_frame=1574, expected_audio_frames=1297; dataset crops use the audio/cache overlap and ignore label-only tail frames"
+    },
+    {
+      "sequence": "dev-train-tau/fold3_room9_mix008",
+      "kind": "label_extends_beyond_audio",
+      "message": "max_label_frame=2114, expected_audio_frames=1297; dataset crops use the audio/cache overlap and ignore label-only tail frames"
+    },
+    {
+      "sequence": "dev-test-sony/fold4_room24_mix001",
+      "kind": "label_extends_beyond_audio",
+      "message": "max_label_frame=1787, expected_audio_frames=1311; dataset crops use the audio/cache overlap and ignore label-only tail frames"
+    },
+    {
+      "sequence": "dev-test-sony/fold4_room24_mix005",
+      "kind": "label_extends_beyond_audio",
+      "message": "max_label_frame=1372, expected_audio_frames=1311; dataset crops use the audio/cache overlap and ignore label-only tail frames"
+    },
+    {
+      "sequence": "dev-test-sony/fold4_room24_mix006",
+      "kind": "label_extends_beyond_audio",
+      "message": "max_label_frame=1409, expected_audio_frames=1311; dataset crops use the audio/cache overlap and ignore label-only tail frames"
+    },
+    {
+      "sequence": "dev-test-sony/fold4_room24_mix012",
+      "kind": "label_extends_beyond_audio",
+      "message": "max_label_frame=1567, expected_audio_frames=1311; dataset crops use the audio/cache overlap and ignore label-only tail frames"
+    },
+    {
+      "sequence": "dev-test-tau/fold4_room10_mix001",
+      "kind": "label_extends_beyond_audio",
+      "message": "max_label_frame=1339, expected_audio_frames=1311; dataset crops use the audio/cache overlap and ignore label-only tail frames"
+    },
+    {
+      "sequence": "dev-test-tau/fold4_room10_mix002",
+      "kind": "label_extends_beyond_audio",
+      "message": "max_label_frame=1399, expected_audio_frames=1311; dataset crops use the audio/cache overlap and ignore label-only tail frames"
+    },
+    {
+      "sequence": "dev-test-tau/fold4_room10_mix003",
+      "kind": "label_extends_beyond_audio",
+      "message": "max_label_frame=1344, expected_audio_frames=1311; dataset crops use the audio/cache overlap and ignore label-only tail frames"
+    },
+    {
+      "sequence": "dev-test-tau/fold4_room10_mix004",
+      "kind": "label_extends_beyond_audio",
+      "message": "max_label_frame=1429, expected_audio_frames=1311; dataset crops use the audio/cache overlap and ignore label-only tail frames"
+    },
+    {
+      "sequence": "dev-test-tau/fold4_room10_mix006",
+      "kind": "label_extends_beyond_audio",
+      "message": "max_label_frame=1664, expected_audio_frames=1311; dataset crops use the audio/cache overlap and ignore label-only tail frames"
+    },
+    {
+      "sequence": "dev-test-tau/fold4_room10_mix007",
+      "kind": "label_extends_beyond_audio",
+      "message": "max_label_frame=1389, expected_audio_frames=1311; dataset crops use the audio/cache overlap and ignore label-only tail frames"
+    },
+    {
+      "sequence": "dev-test-tau/fold4_room10_mix008",
+      "kind": "label_extends_beyond_audio",
+      "message": "max_label_frame=1424, expected_audio_frames=1311; dataset crops use the audio/cache overlap and ignore label-only tail frames"
+    },
+    {
+      "sequence": "dev-test-tau/fold4_room10_mix009",
+      "kind": "label_extends_beyond_audio",
+      "message": "max_label_frame=1579, expected_audio_frames=1311; dataset crops use the audio/cache overlap and ignore label-only tail frames"
+    },
+    {
+      "sequence": "dev-test-tau/fold4_room15_mix001",
+      "kind": "label_extends_beyond_audio",
+      "message": "max_label_frame=1623, expected_audio_frames=1311; dataset crops use the audio/cache overlap and ignore label-only tail frames"
+    },
+    {
+      "sequence": "dev-test-tau/fold4_room15_mix002",
+      "kind": "label_extends_beyond_audio",
+      "message": "max_label_frame=1777, expected_audio_frames=1311; dataset crops use the audio/cache overlap and ignore label-only tail frames"
+    },
+    {
+      "sequence": "dev-test-tau/fold4_room15_mix003",
+      "kind": "label_extends_beyond_audio",
+      "message": "max_label_frame=2709, expected_audio_frames=1311; dataset crops use the audio/cache overlap and ignore label-only tail frames"
+    },
+    {
+      "sequence": "dev-test-tau/fold4_room15_mix004",
+      "kind": "label_extends_beyond_audio",
+      "message": "max_label_frame=2758, expected_audio_frames=1311; dataset crops use the audio/cache overlap and ignore label-only tail frames"
+    },
+    {
+      "sequence": "dev-test-tau/fold4_room15_mix006",
+      "kind": "label_extends_beyond_audio",
+      "message": "max_label_frame=2930, expected_audio_frames=1311; dataset crops use the audio/cache overlap and ignore label-only tail frames"
+    },
+    {
+      "sequence": "dev-test-tau/fold4_room15_mix007",
+      "kind": "label_extends_beyond_audio",
+      "message": "max_label_frame=2291, expected_audio_frames=1311; dataset crops use the audio/cache overlap and ignore label-only tail frames"
+    },
+    {
+      "sequence": "dev-test-tau/fold4_room15_mix008",
+      "kind": "label_extends_beyond_audio",
+      "message": "max_label_frame=1491, expected_audio_frames=1311; dataset crops use the audio/cache overlap and ignore label-only tail frames"
+    },
+    {
+      "sequence": "dev-test-tau/fold4_room15_mix009",
+      "kind": "label_extends_beyond_audio",
+      "message": "max_label_frame=2216, expected_audio_frames=1311; dataset crops use the audio/cache overlap and ignore label-only tail frames"
+    },
+    {
+      "sequence": "dev-test-tau/fold4_room15_mix010",
+      "kind": "label_extends_beyond_audio",
+      "message": "max_label_frame=5625, expected_audio_frames=1311; dataset crops use the audio/cache overlap and ignore label-only tail frames"
+    },
+    {
+      "sequence": "dev-test-tau/fold4_room16_mix001",
+      "kind": "label_extends_beyond_audio",
+      "message": "max_label_frame=2143, expected_audio_frames=1311; dataset crops use the audio/cache overlap and ignore label-only tail frames"
+    },
+    {
+      "sequence": "dev-test-tau/fold4_room16_mix004",
+      "kind": "label_extends_beyond_audio",
+      "message": "max_label_frame=1373, expected_audio_frames=1311; dataset crops use the audio/cache overlap and ignore label-only tail frames"
+    },
+    {
+      "sequence": "dev-test-tau/fold4_room16_mix005",
+      "kind": "label_extends_beyond_audio",
+      "message": "max_label_frame=505, expected_audio_frames=478; dataset crops use the audio/cache overlap and ignore label-only tail frames"
+    },
+    {
+      "sequence": "dev-test-tau/fold4_room16_mix006",
+      "kind": "label_extends_beyond_audio",
+      "message": "max_label_frame=1719, expected_audio_frames=1311; dataset crops use the audio/cache overlap and ignore label-only tail frames"
+    },
+    {
+      "sequence": "dev-test-tau/fold4_room16_mix007",
+      "kind": "label_extends_beyond_audio",
+      "message": "max_label_frame=2000, expected_audio_frames=1311; dataset crops use the audio/cache overlap and ignore label-only tail frames"
+    },
+    {
+      "sequence": "dev-test-tau/fold4_room16_mix011",
+      "kind": "label_extends_beyond_audio",
+      "message": "max_label_frame=1740, expected_audio_frames=1311; dataset crops use the audio/cache overlap and ignore label-only tail frames"
+    },
+    {
+      "sequence": "dev-test-tau/fold4_room16_mix012",
+      "kind": "label_extends_beyond_audio",
+      "message": "max_label_frame=1386, expected_audio_frames=1311; dataset crops use the audio/cache overlap and ignore label-only tail frames"
+    },
+    {
+      "sequence": "dev-test-tau/fold4_room2_mix001",
+      "kind": "label_extends_beyond_audio",
+      "message": "max_label_frame=1441, expected_audio_frames=1311; dataset crops use the audio/cache overlap and ignore label-only tail frames"
+    },
+    {
+      "sequence": "dev-test-tau/fold4_room2_mix002",
+      "kind": "label_extends_beyond_audio",
+      "message": "max_label_frame=2704, expected_audio_frames=1311; dataset crops use the audio/cache overlap and ignore label-only tail frames"
+    },
+    {
+      "sequence": "dev-test-tau/fold4_room2_mix003",
+      "kind": "label_extends_beyond_audio",
+      "message": "max_label_frame=2488, expected_audio_frames=1311; dataset crops use the audio/cache overlap and ignore label-only tail frames"
+    },
+    {
+      "sequence": "dev-test-tau/fold4_room2_mix004",
+      "kind": "label_extends_beyond_audio",
+      "message": "max_label_frame=1673, expected_audio_frames=1311; dataset crops use the audio/cache overlap and ignore label-only tail frames"
+    },
+    {
+      "sequence": "dev-test-tau/fold4_room2_mix005",
+      "kind": "label_extends_beyond_audio",
+      "message": "max_label_frame=1809, expected_audio_frames=1311; dataset crops use the audio/cache overlap and ignore label-only tail frames"
+    },
+    {
+      "sequence": "dev-test-tau/fold4_room2_mix006",
+      "kind": "label_extends_beyond_audio",
+      "message": "max_label_frame=3467, expected_audio_frames=1311; dataset crops use the audio/cache overlap and ignore label-only tail frames"
+    },
+    {
+      "sequence": "dev-test-tau/fold4_room8_mix001",
+      "kind": "label_extends_beyond_audio",
+      "message": "max_label_frame=2019, expected_audio_frames=1311; dataset crops use the audio/cache overlap and ignore label-only tail frames"
+    },
+    {
+      "sequence": "dev-test-tau/fold4_room8_mix002",
+      "kind": "label_extends_beyond_audio",
+      "message": "max_label_frame=1858, expected_audio_frames=1311; dataset crops use the audio/cache overlap and ignore label-only tail frames"
+    },
+    {
+      "sequence": "dev-test-tau/fold4_room8_mix003",
+      "kind": "label_extends_beyond_audio",
+      "message": "max_label_frame=2087, expected_audio_frames=1311; dataset crops use the audio/cache overlap and ignore label-only tail frames"
+    },
+    {
+      "sequence": "dev-test-tau/fold4_room8_mix005",
+      "kind": "label_extends_beyond_audio",
+      "message": "max_label_frame=1644, expected_audio_frames=1311; dataset crops use the audio/cache overlap and ignore label-only tail frames"
+    },
+    {
+      "sequence": "dev-test-tau/fold4_room8_mix006",
+      "kind": "label_extends_beyond_audio",
+      "message": "max_label_frame=2232, expected_audio_frames=1311; dataset crops use the audio/cache overlap and ignore label-only tail frames"
+    },
+    {
+      "sequence": "dev-test-tau/fold4_room8_mix008",
+      "kind": "label_extends_beyond_audio",
+      "message": "max_label_frame=1629, expected_audio_frames=1311; dataset crops use the audio/cache overlap and ignore label-only tail frames"
+    },
+    {
+      "sequence": "dev-test-tau/fold4_room8_mix009",
+      "kind": "label_extends_beyond_audio",
+      "message": "max_label_frame=3559, expected_audio_frames=1311; dataset crops use the audio/cache overlap and ignore label-only tail frames"
+    }
+  ],
+  "ok": true
+}

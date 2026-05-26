@@ -1,0 +1,5 @@
+# The openmmlab conda environment already provides torch, torchaudio, numpy,
+# scipy, OpenCV, Pillow, PyYAML, and soundfile on this server.
+#
+# Optional, only for COCO-style mask mAP extensions beyond the built-in AP50:
+# pycocotools

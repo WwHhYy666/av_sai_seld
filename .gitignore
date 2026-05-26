@@ -1,0 +1,44 @@
+# Python cache / build artifacts
+__pycache__/
+*.py[cod]
+*.so
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+build/
+dist/
+*.egg-info/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# IDE / OS artifacts
+.DS_Store
+.idea/
+.vscode/
+
+# Logs
+*.log
+nohup*.out
+tmux*.log
+nohup*.log
+
+# Training / inference outputs
+experiments/
+outputs/
+
+# Local datasets and generated caches
+data/*
+!data/.gitkeep
+!data/excluded_missing_video_sequences.txt
+
+# Optional large model artifacts
+model/*.ckpt
+model/*.pt
+model/*.pth
+model/*.onnx

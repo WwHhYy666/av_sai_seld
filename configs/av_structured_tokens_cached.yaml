@@ -1,0 +1,12 @@
+_base_: av_conformer_aug_cached.yaml
+run_name: av_structured_tokens_cached
+
+visual:
+  enabled: true
+  visual_mode: structured_tokens
+  use_heatmap_encoder: true
+  use_heatmap_embedding: true
+  use_structured_tokens: true
+  use_object_tokens: true
+  use_pose_tokens: true
+

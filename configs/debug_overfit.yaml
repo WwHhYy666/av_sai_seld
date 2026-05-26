@@ -1,0 +1,44 @@
+_base_: av_conformer.yaml
+run_name: debug_overfit
+
+data:
+  chunk_frames: 32
+  map_height: 18
+  map_width: 36
+  num_workers: 0
+  max_label_points_per_instance: 48
+  sequence_allowlist_train:
+    - fold3_room22_mix003
+  sequence_allowlist_test:
+    - fold4_room23_mix001
+
+model:
+  d_model: 64
+  conformer_layers: 1
+  decoder_layers: 1
+  visual_layers: 0
+  heads: 4
+  ff_mult: 2
+  conv_kernel: 7
+  dropout: 0.05
+  map_height: 18
+  map_width: 36
+
+train:
+  batch_size: 1
+  epochs: 1
+  lr: 0.0002
+  weight_decay: 0.0001
+  warmup_steps: 2
+  amp: false
+  grad_clip: 1.0
+  validate_every: 1
+  log_every: 1
+  max_train_steps: 20
+
+postprocess:
+  activity_threshold: 0.30
+  energy_threshold: 0.25
+  peak_threshold: 0.25
+  top_k_points: 20
+  max_instances_per_class: 2

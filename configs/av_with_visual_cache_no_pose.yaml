@@ -1,0 +1,9 @@
+_base_: av_conformer_aug_cached.yaml
+run_name: av_visual_cache_no_pose
+
+visual:
+  enabled: true
+  use_heatmap_embedding: true
+  use_structured_tokens: true
+  use_object_tokens: true
+  use_pose_tokens: false
