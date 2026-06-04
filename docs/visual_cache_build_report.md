@@ -1,11 +1,11 @@
 # Visual Cache Build Report
 
 Source: `/home/wanghuayang/code/AV-SELD/data_dcase2023_task3/features/dino_pose_heatmap_cache`
-Output root: `/home/wanghuayang/code/av_seld/data/visual_cache`
+Output root: `/home/wanghuayang/code/av_seld/data/visual_cache_embedding_fix2`
 
 Sequences considered: 156
-Built: 154
-Skipped existing: 2
+Built: 156
+Skipped existing: 0
 Missing source: 0
 Failed: 0
 
@@ -21,5 +21,9 @@ Generated tensors per sequence:
 
 ## Sample
 
-`/home/wanghuayang/code/av_seld/data/visual_cache/dev-train-sony/fold3_room21_mix013.pt`
+`/home/wanghuayang/code/av_seld/data/visual_cache_embedding_fix2/dev-train-sony/fold3_room21_mix013.pt`
 
+- `heatmap_shape`: `[651, 24, 9, 36]`
+- `heatmap_embedding_shape`: `[651, 192]`
+- `visual_tokens_shape`: `[651, 26, 12]`
+- `raw_available`: `{'dino': False, 'rtmpose': True, 'bbox': True, 'keypoint': True}`

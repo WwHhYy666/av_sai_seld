@@ -20,6 +20,8 @@ def collate_batch(batch: list[dict[str, Any]]) -> dict[str, Any]:
         "peak",
         "distance",
         "distance_mask",
+        "centroid",
+        "centroid_mask",
     ]
     out: dict[str, Any] = {}
     for key in keys_tensor:

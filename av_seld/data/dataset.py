@@ -15,6 +15,7 @@ from av_seld.data.augment import FeatureAugmentor
 from av_seld.data.labels import (
     fast_max_frame_index,
     load_label_sequence,
+    load_sparse_label_cache_raw,
     render_targets,
     render_targets_from_sparse_cache,
     sequence_name_from_label,
@@ -218,9 +219,26 @@ class SAISELDSequenceDataset(Dataset):
         self.num_classes = int(cfg.get("num_classes", 13))
         self.max_points = int(data_cfg.get("max_label_points_per_instance", 96))
         self.random_crop = bool(data_cfg.get("train_random_crop", True)) and training
+        self.train_samples_per_sequence = max(1, int(data_cfg.get("train_samples_per_sequence", 1)))
+        self.event_crop_probability = float(data_cfg.get("train_event_crop_probability", 0.0)) if training else 0.0
+        self.eval_full_sequence = bool(data_cfg.get("eval_full_sequence", True))
+        self.eval_chunk_stride = max(1, int(data_cfg.get("eval_chunk_stride", self.chunk_frames)))
         self.augmentor = FeatureAugmentor(cfg) if training else None
         if not self.records:
             raise FileNotFoundError(f"No {split} sequences found under {cfg['labels_root']}")
+        self.eval_chunks: list[tuple[int, int]] = []
+        if not training:
+            for record_index, record in enumerate(self.records):
+                total = self._total_frames(record)
+                if not self.eval_full_sequence or total <= self.chunk_frames:
+                    starts = [0]
+                else:
+                    max_start = total - self.chunk_frames
+                    starts = list(range(0, max_start + 1, self.eval_chunk_stride))
+                    if starts[-1] != max_start:
+                        starts.append(max_start)
+                self.eval_chunks.extend((record_index, int(start)) for start in starts)
+        self.event_frames_by_record = self._build_event_frame_index() if self.event_crop_probability > 0 else []
         missing_keys = load_exclusion_list(cfg)
         used_keys = {sequence_key(r.split_dir, r.sequence) for r in self.records}
         overlap = sorted(missing_keys & used_keys)
@@ -228,18 +246,61 @@ class SAISELDSequenceDataset(Dataset):
             raise AssertionError(f"Missing-video excluded sequences leaked into {split} dataset: {overlap}")
 
     def __len__(self) -> int:
-        return len(self.records)
+        if self.training:
+            return len(self.records) * self.train_samples_per_sequence
+        return len(self.eval_chunks)
 
-    def _choose_start(self, record: SequenceRecord) -> int:
-        total_frames = max(record.max_label_frame + 1, int(round(record.duration_sec * int(self.cfg.get("fps", 10)))))
+    def _total_frames(self, record: SequenceRecord) -> int:
+        return max(record.max_label_frame + 1, int(round(record.duration_sec * int(self.cfg.get("fps", 10)))))
+
+    def _build_event_frame_index(self) -> list[dict[int, list[int]]]:
+        data_cfg = self.cfg.get("data", {})
+        cache_root = data_cfg.get("label_cache_root")
+        out: list[dict[int, list[int]]] = []
+        for record in self.records:
+            by_class: dict[int, list[int]] = {}
+            cache_path = (
+                sparse_label_cache_path(Path(cache_root).expanduser(), record.split_dir, record.sequence, self.max_points)
+                if cache_root
+                else None
+            )
+            if cache_path is not None and cache_path.exists():
+                obj = load_sparse_label_cache_raw(str(cache_path))
+                frames = obj["frames"].tolist()
+                categories = obj["category_ids"].tolist()
+                for frame, category in zip(frames, categories):
+                    c = int(category)
+                    if 0 <= c < self.num_classes:
+                        by_class.setdefault(c, []).append(int(frame))
+            else:
+                label_seq = load_label_sequence(record.label_path, self.max_points)
+                for frame, instances in label_seq.instances_by_frame.items():
+                    for inst in instances:
+                        if 0 <= inst.category_id < self.num_classes:
+                            by_class.setdefault(int(inst.category_id), []).append(int(frame))
+            out.append({c: sorted(set(frames)) for c, frames in by_class.items()})
+        return out
+
+    def _choose_start(self, record: SequenceRecord, record_index: int) -> int:
+        total_frames = self._total_frames(record)
         max_start = max(0, total_frames - self.chunk_frames)
         if self.random_crop and max_start > 0:
+            by_class = self.event_frames_by_record[record_index] if self.event_frames_by_record else {}
+            if by_class and random.random() < self.event_crop_probability:
+                category = random.choice(list(by_class))
+                event_frame = random.choice(by_class[category])
+                event_offset = random.randint(0, self.chunk_frames - 1)
+                return min(max(0, event_frame - event_offset), max_start)
             return random.randint(0, max_start)
         return 0
 
     def __getitem__(self, index: int) -> dict[str, Any]:
-        record = self.records[index % len(self.records)]
-        start = self._choose_start(record)
+        if self.training:
+            record_index = index % len(self.records)
+            start = self._choose_start(self.records[record_index], record_index)
+        else:
+            record_index, start = self.eval_chunks[index]
+        record = self.records[record_index]
         audio = None
         data_cfg = self.cfg.get("data", {})
         use_audio_cache = bool(data_cfg.get("use_audio_cache", self.cfg.get("audio", {}).get("use_cache", False)))
@@ -259,8 +320,11 @@ class SAISELDSequenceDataset(Dataset):
         visual_mask = visual_pack["visual_mask"]
         if self.augmentor is not None:
             audio, visual, visual_mask = self.augmentor(audio, visual, visual_mask)
-            visual_pack["visual_token_mask"] = visual_pack["visual_token_mask"] & visual_mask[:, None]
-            visual_pack["visual_token_confidence"] = visual_pack["visual_token_confidence"] * visual_pack["visual_token_mask"].float()
+        visual_pack["visual_token_mask"] = visual_pack["visual_token_mask"] & visual_mask[:, None]
+        visual_pack["visual_token_confidence"] = visual_pack["visual_token_confidence"] * visual_pack["visual_token_mask"].float()
+        visual_pack["heatmap_embedding"] = visual_pack["heatmap_embedding"] * visual_mask[:, None].to(
+            visual_pack["heatmap_embedding"].dtype
+        )
         label_cache_root = data_cfg.get("label_cache_root")
         label_cache = (
             sparse_label_cache_path(Path(label_cache_root).expanduser(), record.split_dir, record.sequence, self.max_points)

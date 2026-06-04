@@ -85,8 +85,13 @@ def render_annotations_by_class(annotations: list[dict], height: int = 180, widt
                     continue
                 if energy > canvas[y, x]:
                     canvas[y, x] = energy
-    if sigma_deg > 0 and len(maps) <= 128:
-        sigma_px = max(0.01, float(sigma_deg))
+    if sigma_deg > 0:
+        sigma_y = max(0.01, float(sigma_deg) / (180.0 / float(height)))
+        sigma_x = max(0.01, float(sigma_deg) / (360.0 / float(width)))
         for key, canvas in list(maps.items()):
-            maps[key] = np.clip(ndimage.gaussian_filter(canvas, sigma=(sigma_px, sigma_px), mode=("nearest", "wrap")), 0.0, 1.0)
+            maps[key] = np.clip(
+                ndimage.gaussian_filter(canvas, sigma=(sigma_y, sigma_x), mode=("nearest", "wrap")),
+                0.0,
+                1.0,
+            )
     return maps

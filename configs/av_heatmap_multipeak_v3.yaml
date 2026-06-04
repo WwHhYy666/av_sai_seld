@@ -1,0 +1,83 @@
+_base_: av_heatmap_cached_aug.yaml
+run_name: av_heatmap_multipeak_v3
+loss_profile: v3_multipeak_balanced
+
+data:
+  audio_cache_root: /home/wanghuayang/code/av_seld/data/audio_cache_v3
+  visual_cache_root: /home/wanghuayang/code/av_seld/data/visual_cache_v3
+  label_cache_root: /home/wanghuayang/code/av_seld/data/label_cache_sparse
+  require_label_cache: true
+  use_audio_cache: true
+  use_visual_cache: true
+  require_video: true
+  require_visual_cache: true
+  chunk_frames: 96
+  train_random_crop: true
+  train_samples_per_sequence: 12
+  train_event_crop_probability: 0.75
+  eval_full_sequence: true
+  eval_chunk_stride: 96
+
+visual:
+  enabled: true
+  visual_mode: heatmap_embedding
+  heatmap_embedding_dim: 192
+  use_heatmap_encoder: false
+  use_heatmap_embedding: true
+  use_structured_tokens: false
+  use_object_tokens: false
+  use_pose_tokens: false
+
+augment:
+  enabled: true
+  # Keep the cached embedding and dense heatmap mutually consistent while the
+  # visual branch is being established. Audio augmentation remains enabled.
+  missing_modality_dropout: 0.0
+  visual_feature_dropout_prob: 0.0
+  visual_token_dropout_prob: 0.0
+  visual_noise_std: 0.0
+
+model:
+  d_model: 192
+  conformer_layers: 4
+  decoder_layers: 2
+  heads: 6
+  dropout: 0.15
+  map_height: 45
+  map_width: 90
+  map_head: basis
+  map_rank: 64
+  energy_logit_bias: -3.5
+  peak_logit_bias: -4.5
+  use_aligned_visual_fusion: true
+  use_global_visual_attention: false
+  use_visual_spatial_prior: true
+  use_aligned_visual_prior: false
+  coord_prior_blend: 0.0
+
+train:
+  epochs: 40
+  batch_size: 2
+  lr: 0.0002
+  warmup_steps: 1000
+  min_lr_ratio: 0.05
+  weight_decay: 0.01
+  amp: false
+  grad_clip: 1.0
+  log_every: 20
+  diagnostic_val_batches: 24
+  diagnostic_class_threshold: 0.45
+  composite_classification_weight: 2.0
+  composite_collapse_weight: 1.0
+  early_stop_patience: 8
+
+postprocess:
+  export_mode: contour_region_points
+  activity_threshold: 0.35
+  energy_threshold: 0.20
+  peak_threshold: 0.20
+  relative_threshold: 0.40
+  min_instance_score: 0.30
+  max_instances_per_class: 3
+  max_classes_per_frame: 5
+  peak_min_separation: 10

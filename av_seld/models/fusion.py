@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import torch
 from torch import nn
+import torch.nn.functional as F
 
 from av_seld.models.conformer import SinusoidalPositionalEncoding
 
@@ -166,3 +167,55 @@ class GatedCrossAttention(nn.Module):
             context = context * valid_rows[:, None, None].to(dtype=context.dtype)
         gate = self.gate(torch.cat([audio_tokens, context], dim=-1))
         return audio_tokens + gate * self.dropout(context)
+
+
+class AlignedGatedFusion(nn.Module):
+    """Fuse frame-aligned visual summaries without cross-time attention."""
+
+    def __init__(self, visual_dim: int, d_model: int, dropout: float = 0.1):
+        super().__init__()
+        self.visual_proj = nn.Sequential(
+            nn.LayerNorm(visual_dim),
+            nn.Linear(visual_dim, d_model),
+            nn.GELU(),
+            nn.Dropout(dropout),
+            nn.Linear(d_model, d_model),
+        )
+        self.gate = nn.Sequential(
+            nn.Linear(d_model * 2, d_model),
+            nn.GELU(),
+            nn.Linear(d_model, d_model),
+            nn.Sigmoid(),
+        )
+        self.dropout = nn.Dropout(dropout)
+
+    def forward(self, audio_tokens: torch.Tensor, visual_embedding: torch.Tensor, visual_mask: torch.Tensor | None) -> torch.Tensor:
+        visual = self.visual_proj(visual_embedding.to(device=audio_tokens.device, dtype=audio_tokens.dtype))
+        if visual_mask is not None:
+            visual = visual * visual_mask.to(device=audio_tokens.device, dtype=audio_tokens.dtype).unsqueeze(-1)
+        gate = self.gate(torch.cat([audio_tokens, visual], dim=-1))
+        return audio_tokens + gate * self.dropout(visual)
+
+
+class VisualSpatialMapAdapter(nn.Module):
+    """Learn a class-conditioned spatial skip path from aligned heatmaps."""
+
+    def __init__(self, in_channels: int, num_classes: int):
+        super().__init__()
+        self.class_map = nn.Conv2d(in_channels, num_classes, kernel_size=1)
+        nn.init.zeros_(self.class_map.weight)
+        nn.init.zeros_(self.class_map.bias)
+
+    def forward(
+        self,
+        visual: torch.Tensor,
+        visual_mask: torch.Tensor | None,
+        output_size: tuple[int, int],
+    ) -> torch.Tensor:
+        b, t, c, h, w = visual.shape
+        maps = self.class_map(visual.reshape(b * t, c, h, w))
+        maps = F.interpolate(maps, size=output_size, mode="bilinear", align_corners=False)
+        maps = maps.reshape(b, t, maps.shape[1], *output_size)
+        if visual_mask is not None:
+            maps = maps * visual_mask.to(device=maps.device, dtype=maps.dtype).view(b, t, 1, 1, 1)
+        return maps

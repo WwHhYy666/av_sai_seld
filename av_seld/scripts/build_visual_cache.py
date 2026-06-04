@@ -35,9 +35,13 @@ def _weighted_stats(heatmaps: np.ndarray) -> np.ndarray:
     peak_y = (peak_idx // w).astype(np.float32) / max(1, h - 1)
     peak_x = (peak_idx % w).astype(np.float32) / max(1, w - 1)
     ys = np.linspace(0.0, 1.0, h, dtype=np.float32).reshape(1, 1, h, 1)
-    xs = np.linspace(0.0, 1.0, w, dtype=np.float32).reshape(1, 1, 1, w)
+    xs = ((np.arange(w, dtype=np.float32) + 0.5) / float(w)).reshape(1, 1, 1, w)
     denom = hm.sum(axis=(2, 3)).clip(min=1e-6)
-    cx = (hm * xs).sum(axis=(2, 3)) / denom
+    theta = xs * (2.0 * np.pi)
+    sin_x = (hm * np.sin(theta)).sum(axis=(2, 3)) / denom
+    cos_x = (hm * np.cos(theta)).sum(axis=(2, 3)) / denom
+    cx = np.arctan2(sin_x, cos_x)
+    cx = np.where(cx < 0, cx + 2.0 * np.pi, cx) / (2.0 * np.pi)
     cy = (hm * ys).sum(axis=(2, 3)) / denom
     stats = np.stack([maxv, meanv, sumv, area, peak_x, peak_y, cx, cy], axis=-1)
     return stats.astype(np.float32)
@@ -45,8 +49,8 @@ def _weighted_stats(heatmaps: np.ndarray) -> np.ndarray:
 
 def heatmap_embedding(heatmaps: np.ndarray) -> np.ndarray:
     stats = _weighted_stats(heatmaps)
-    # Keep compact per-channel max/mean/sum/area: [T, C*4].
-    return stats[..., :4].reshape(stats.shape[0], -1).astype(np.float32)
+    # Keep spatial information: confidence, area, peak, and circular centroid.
+    return stats.reshape(stats.shape[0], -1).astype(np.float32)
 
 
 def heatmap_pose_tokens(heatmaps: np.ndarray, channel_names: list[str], max_pose_tokens: int, token_dim: int) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
@@ -298,7 +302,7 @@ def main() -> None:
         "Generated tensors per sequence:",
         "",
         "- `heatmaps`: `[T, 24, 9, 36]`",
-        "- `heatmap_embedding`: `[T, 96]` from per-channel max/mean/sum/area.",
+        "- `heatmap_embedding`: `[T, C*8]` from per-channel confidence, area, peak, and circular centroid statistics.",
         "- `visual_tokens`: `[T, max_object_tokens + max_pose_tokens, 12]`.",
         "- `visual_token_mask` and `visual_token_confidence`: same token timeline.",
         "- `frame_indices`: `[T]`, 0-based, 10 FPS.",

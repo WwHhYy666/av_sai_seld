@@ -1,0 +1,13 @@
+_base_: av_heatmap_cached_aug_fix2.yaml
+run_name: debug_overfit_fix2_coord_centroid
+
+augment:
+  enabled: false
+
+train:
+  epochs: 40
+  batch_size: 1
+  lr: 0.0002
+  max_train_steps: null
+  log_every: 1
+

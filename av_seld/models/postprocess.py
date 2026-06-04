@@ -81,7 +81,10 @@ def _split_component_by_peaks(
     seeds = np.stack([peak_ys[order], peak_xs[order]], axis=1).astype(np.float32)
     ys, xs = np.where(component)
     pts = np.stack([ys, xs], axis=1).astype(np.float32)
-    d2 = ((pts[:, None, :] - seeds[None, :, :]) ** 2).sum(axis=2)
+    dy = pts[:, None, 0] - seeds[None, :, 0]
+    dx = np.abs(pts[:, None, 1] - seeds[None, :, 1])
+    dx = np.minimum(dx, float(component.shape[1]) - dx)
+    d2 = dy * dy + dx * dx
     assign = np.argmin(d2, axis=1)
     parts: list[np.ndarray] = []
     min_pixels = max(1, int(component.sum()) // max(8, max_instances * 12))
@@ -133,7 +136,14 @@ def _select_peaks(score_map: np.ndarray, threshold: float, max_instances: int, m
         if score < threshold:
             break
         y, x = np.unravel_index(int(flat_idx), score_map.shape)
-        if any((float(y - py) ** 2 + float(x - px) ** 2) < sep2 for py, px, _ in peaks):
+        if any(
+            (
+                float(y - py) ** 2
+                + min(float(abs(x - px)), float(score_map.shape[1] - abs(x - px))) ** 2
+            )
+            < sep2
+            for py, px, _ in peaks
+        ):
             continue
         peaks.append((int(y), int(x), score))
         if len(peaks) >= max_instances:

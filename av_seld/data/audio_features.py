@@ -1,8 +1,6 @@
 from __future__ import annotations
 
-import math
 from pathlib import Path
-from typing import Iterable
 
 import numpy as np
 import soundfile as sf
@@ -14,7 +12,7 @@ MIC_PAIRS = ((0, 1), (0, 2), (0, 3), (1, 2), (1, 3), (2, 3))
 
 
 def load_audio_segment(path: Path, start_frame: int, num_frames: int, sample_rate: int = 24000, fps: int = 10) -> torch.Tensor:
-    """Load a 4-channel waveform segment aligned to 10 FPS frame tokens."""
+    """Load a 4-channel waveform segment aligned to frame tokens."""
     start_sample = int(start_frame / fps * sample_rate)
     num_samples = int(num_frames / fps * sample_rate)
     stop_sample = start_sample + num_samples
@@ -30,23 +28,22 @@ def load_audio_segment(path: Path, start_frame: int, num_frames: int, sample_rat
 
 
 def _resample_freq(x: torch.Tensor, n_mels: int) -> torch.Tensor:
-    # x: [C, F, N]
     x = x.unsqueeze(0)
     x = F.interpolate(x, size=(n_mels, x.shape[-1]), mode="bilinear", align_corners=False)
     return x.squeeze(0)
 
 
 def _aggregate_to_fps(x: torch.Tensor, num_frames: int, reduce: str = "mean") -> torch.Tensor:
-    # x: [..., fine_frames]
-    fine = x.shape[-1]
-    per = max(1, int(math.ceil(fine / num_frames)))
-    pad = per * num_frames - fine
-    if pad > 0:
-        x = F.pad(x, (0, pad))
-    x = x.reshape(*x.shape[:-1], num_frames, per)
+    # Adaptive pooling covers the complete STFT timeline without padding a
+    # large artificial silent tail when fine_frames is not divisible by T.
+    if num_frames <= 0:
+        raise ValueError(f"num_frames must be positive, got {num_frames}")
+    flat = x.reshape(-1, 1, x.shape[-1])
     if reduce == "max":
-        return x.max(dim=-1).values
-    return x.mean(dim=-1)
+        pooled = F.adaptive_max_pool1d(flat, num_frames)
+    else:
+        pooled = F.adaptive_avg_pool1d(flat, num_frames)
+    return pooled.reshape(*x.shape[:-1], num_frames)
 
 
 def waveform_to_features(
@@ -59,7 +56,7 @@ def waveform_to_features(
     gcc_max_lag: int = 8,
     target_frames: int | None = None,
 ) -> torch.Tensor:
-    """Extract log-magnitude, IPD, and compact GCC-PHAT features at 10 FPS.
+    """Extract log-magnitude, IPD, and signed GCC-PHAT TDOA features.
 
     Returns:
         Tensor with shape [T, n_mels, 22] for four microphone channels.
@@ -83,7 +80,7 @@ def waveform_to_features(
     )
     mag = torch.log1p(stft.abs())
     mag = _resample_freq(mag, n_mels)
-    mag = _aggregate_to_fps(mag, target_frames).permute(2, 1, 0)  # [T,F,4]
+    mag = _aggregate_to_fps(mag, target_frames).permute(2, 1, 0)
 
     phase = torch.angle(stft)
     ipd_parts: list[torch.Tensor] = []
@@ -91,19 +88,22 @@ def waveform_to_features(
         diff = phase[a] - phase[b]
         ipd_parts.append(torch.cos(diff))
         ipd_parts.append(torch.sin(diff))
-    ipd = torch.stack(ipd_parts, dim=0)  # [12,F,N]
+    ipd = torch.stack(ipd_parts, dim=0)
     ipd = _resample_freq(ipd, n_mels)
-    ipd = _aggregate_to_fps(ipd, target_frames).permute(2, 1, 0)  # [T,F,12]
+    ipd = _aggregate_to_fps(ipd, target_frames).permute(2, 1, 0)
 
     gcc_values: list[torch.Tensor] = []
+    lag_axis = torch.arange(-gcc_max_lag, gcc_max_lag + 1, device=waveform.device, dtype=waveform.dtype)
     for a, b in MIC_PAIRS:
         cross = stft[a] * stft[b].conj()
         phat = cross / cross.abs().clamp_min(1e-6)
         corr = torch.fft.irfft(phat, n=n_fft, dim=0)
         lags = torch.cat([corr[-gcc_max_lag:], corr[: gcc_max_lag + 1]], dim=0)
-        gcc_values.append(lags.abs().max(dim=0).values)
-    gcc = torch.stack(gcc_values, dim=0)  # [6, fine]
-    gcc = _aggregate_to_fps(gcc, target_frames).permute(1, 0)  # [T,6]
+        # Preserve signed TDOA; the previous absolute maximum discarded it.
+        lag_idx = lags.abs().argmax(dim=0)
+        gcc_values.append(lag_axis[lag_idx] / float(max(1, gcc_max_lag)))
+    gcc = torch.stack(gcc_values, dim=0)
+    gcc = _aggregate_to_fps(gcc, target_frames).permute(1, 0)
     gcc = gcc[:, None, :].expand(-1, n_mels, -1)
 
     feat = torch.cat([mag, ipd, gcc], dim=-1)

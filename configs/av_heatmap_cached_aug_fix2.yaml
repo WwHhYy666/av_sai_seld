@@ -1,0 +1,60 @@
+_base_: av_heatmap_cached_aug.yaml
+run_name: full_heatmap_cached_fix2_coord_centroid
+loss_profile: fix2_coord_centroid
+
+data:
+  visual_cache_root: /home/wanghuayang/code/av_seld/data/visual_cache_embedding_fix2
+  label_cache_root: /home/wanghuayang/code/av_seld/data/label_cache_sparse
+  require_label_cache: true
+  use_audio_cache: true
+  use_visual_cache: true
+  require_video: true
+  require_visual_cache: true
+  chunk_frames: 96
+  train_random_crop: true
+
+visual:
+  enabled: true
+  visual_mode: heatmap_embedding
+  heatmap_embedding_dim: 192
+  use_heatmap_encoder: false
+  use_heatmap_embedding: true
+  use_structured_tokens: false
+  use_object_tokens: false
+  use_pose_tokens: false
+
+model:
+  d_model: 192
+  conformer_layers: 4
+  decoder_layers: 2
+  visual_layers: 1
+  heads: 6
+  dropout: 0.15
+  map_height: 45
+  map_width: 90
+  map_rank: 32
+  map_head: coord_gaussian
+  coord_gaussian_sigma_x: 0.080
+  coord_gaussian_sigma_y: 0.120
+  peak_gaussian_sigma_x: 0.055
+  peak_gaussian_sigma_y: 0.085
+  energy_logit_bias: -3.2
+  peak_logit_bias: -4.0
+  coord_residual_scale: 0.0
+  coord_prior_blend: 0.25
+  use_aligned_visual_prior: true
+
+train:
+  epochs: 30
+  batch_size: 2
+  lr: 0.0001
+  amp: false
+  log_every: 10
+
+postprocess:
+  export_mode: contour_region_points
+  activity_threshold: 0.25
+  energy_threshold: 0.20
+  peak_threshold: 0.20
+  relative_threshold: 0.40
+  min_instance_score: 0.30

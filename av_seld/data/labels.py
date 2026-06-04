@@ -10,6 +10,7 @@ from typing import Any, Iterable
 
 import numpy as np
 import torch
+from scipy import ndimage
 
 try:
     import orjson
@@ -371,3 +372,108 @@ def summarize_labels(labels_root: Path, max_files: int | None = None) -> dict[st
         folders[path.parent.name] = folders.get(path.parent.name, 0) + 1
         max_frames[str(path.relative_to(labels_root))] = fast_max_frame_index(path)
     return {"num_files": len(files), "folders": folders, "max_frames_sample": max_frames}
+
+# ---------------------------------------------------------------------
+# Fix-2 overrides: Gaussian-splatted targets and centroid supervision.
+# ---------------------------------------------------------------------
+
+def _fix2_render_points_gaussian(target_map: np.ndarray, pts: np.ndarray, map_height: int, map_width: int, sigma_deg: float = 6.0, radius_deg: float = 18.0) -> None:
+    if pts.size == 0:
+        return
+    pts = pts[:, :3].astype(np.float32, copy=False)
+    sparse = np.zeros_like(target_map, dtype=np.float32)
+    xs = np.clip(np.floor(pts[:, 0] * (map_width / 360.0)).astype(np.int64), 0, map_width - 1)
+    ys = np.clip(np.floor(pts[:, 1] * (map_height / 180.0)).astype(np.int64), 0, map_height - 1)
+    vals = np.clip(pts[:, 2], 0.0, 1.0)
+    np.maximum.at(sparse.reshape(-1), ys * map_width + xs, vals)
+    if not np.any(sparse):
+        return
+    sigma_y = max(0.01, float(sigma_deg) / (180.0 / float(map_height)))
+    sigma_x = max(0.01, float(sigma_deg) / (360.0 / float(map_width)))
+    blob = ndimage.gaussian_filter(sparse, sigma=(sigma_y, sigma_x), mode=("nearest", "wrap"))
+    if float(blob.max()) > 1e-6:
+        blob = blob * (float(sparse.max()) / float(blob.max()))
+    blob[blob < 0.015] = 0.0
+    np.maximum(target_map, np.clip(blob, 0.0, 1.0), out=target_map)
+
+
+def _fix2_centroid_from_points(pts: np.ndarray) -> tuple[float, float, float]:
+    if pts.size == 0:
+        return 0.0, 0.0, 0.0
+    w = np.clip(pts[:, 2].astype(np.float32), 0.0, 1.0)
+    if float(w.sum()) <= 1e-6:
+        w = np.ones_like(w, dtype=np.float32)
+    theta = pts[:, 0].astype(np.float32) / 360.0 * (2.0 * np.pi)
+    ang = np.arctan2(float((np.sin(theta) * w).sum()), float((np.cos(theta) * w).sum()))
+    if ang < 0:
+        ang += 2.0 * np.pi
+    x01 = float(ang / (2.0 * np.pi))
+    y01 = float((pts[:, 1].astype(np.float32) * w).sum() / max(1e-6, float(w.sum())) / 180.0)
+    return x01, float(np.clip(y01, 0.0, 1.0)), float(w.sum())
+
+
+def _fix2_add_centroid(centroid: np.ndarray, centroid_mask: np.ndarray, centroid_mass: np.ndarray, t: int, c: int, pts: np.ndarray) -> None:
+    x01, y01, mass = _fix2_centroid_from_points(pts)
+    if mass <= 0:
+        return
+    old = float(centroid_mass[t, c])
+    if old <= 0:
+        centroid[t, c] = [x01, y01]; centroid_mass[t, c] = mass; centroid_mask[t, c] = 1.0; return
+    th0 = float(centroid[t, c, 0]) * 2.0 * np.pi; th1 = x01 * 2.0 * np.pi
+    sx = np.sin(th0) * old + np.sin(th1) * mass; cx = np.cos(th0) * old + np.cos(th1) * mass
+    th = np.arctan2(sx, cx)
+    if th < 0: th += 2.0 * np.pi
+    total = old + mass
+    centroid[t, c, 0] = float(th / (2.0 * np.pi))
+    centroid[t, c, 1] = float((centroid[t, c, 1] * old + y01 * mass) / total)
+    centroid_mass[t, c] = total; centroid_mask[t, c] = 1.0
+
+
+def _fix2_empty_targets(num_frames: int, num_classes: int, map_height: int, map_width: int) -> dict[str, torch.Tensor]:
+    z = np.zeros((num_frames, num_classes, map_height, map_width), dtype=np.float32)
+    return {
+        'activity': torch.from_numpy(np.zeros((num_frames, num_classes), dtype=np.float32)),
+        'energy': torch.from_numpy(z.copy()), 'peak': torch.from_numpy(z.copy()),
+        'distance': torch.from_numpy(z.copy()), 'distance_mask': torch.from_numpy(z.copy()),
+        'centroid': torch.from_numpy(np.zeros((num_frames, num_classes, 2), dtype=np.float32)),
+        'centroid_mask': torch.from_numpy(np.zeros((num_frames, num_classes), dtype=np.float32)),
+    }
+
+
+def render_targets_from_sparse_cache(cache_path: Path, start_frame: int, num_frames: int, num_classes: int, map_height: int, map_width: int, distance_scale_cm: float = 500.0) -> dict[str, torch.Tensor]:
+    obj = load_sparse_label_cache_raw(str(cache_path))
+    out = _fix2_empty_targets(num_frames, num_classes, map_height, map_width)
+    activity = out['activity'].numpy(); energy = out['energy'].numpy(); peak = out['peak'].numpy(); distance = out['distance'].numpy(); distance_mask = out['distance_mask'].numpy(); centroid = out['centroid'].numpy(); centroid_mask = out['centroid_mask'].numpy(); centroid_mass = np.zeros((num_frames, num_classes), dtype=np.float32)
+    frames = obj['frames'].numpy(); idxs = np.where((frames >= start_frame) & (frames < start_frame + num_frames))[0]
+    category_ids = obj['category_ids'].numpy(); distances = obj['distances'].numpy(); offsets = obj['offsets'].numpy(); points = obj['points'].float().numpy()
+    sx = map_width / 360.0; sy = map_height / 180.0
+    for i in idxs:
+        lt = int(frames[i] - start_frame); c = int(category_ids[i])
+        if c < 0 or c >= num_classes: continue
+        pts = points[int(offsets[i]):int(offsets[i + 1])].astype(np.float32, copy=False)
+        if pts.size == 0: continue
+        activity[lt, c] = 1.0; _fix2_render_points_gaussian(energy[lt, c], pts, map_height, map_width); _fix2_add_centroid(centroid, centroid_mask, centroid_mass, lt, c, pts)
+        xs = np.clip(np.floor(pts[:, 0] * sx).astype(np.int64), 0, map_width - 1); ys = np.clip(np.floor(pts[:, 1] * sy).astype(np.int64), 0, map_height - 1); vals = np.clip(pts[:, 2], 0.0, 1.0)
+        best = int(np.argmax(vals)); peak[lt, c, ys[best], xs[best]] = 1.0
+        dist = float(distances[i])
+        if not np.isnan(dist):
+            m = energy[lt, c] > 0.03; distance[lt, c][m] = dist / float(distance_scale_cm); distance_mask[lt, c][m] = 1.0
+    return out
+
+
+def render_targets(label_seq: LabelSequence, start_frame: int, num_frames: int, num_classes: int, map_height: int, map_width: int, distance_scale_cm: float = 500.0) -> dict[str, torch.Tensor]:
+    out = _fix2_empty_targets(num_frames, num_classes, map_height, map_width)
+    activity = out['activity'].numpy(); energy = out['energy'].numpy(); peak = out['peak'].numpy(); distance = out['distance'].numpy(); distance_mask = out['distance_mask'].numpy(); centroid = out['centroid'].numpy(); centroid_mask = out['centroid_mask'].numpy(); centroid_mass = np.zeros((num_frames, num_classes), dtype=np.float32)
+    sx = map_width / 360.0; sy = map_height / 180.0
+    for lt in range(num_frames):
+        for inst in label_seq.instances_by_frame.get(start_frame + lt, []):
+            c = int(inst.category_id)
+            if c < 0 or c >= num_classes: continue
+            pts = np.asarray(inst.points, dtype=np.float32)
+            if pts.size == 0: continue
+            activity[lt, c] = 1.0; _fix2_render_points_gaussian(energy[lt, c], pts, map_height, map_width); _fix2_add_centroid(centroid, centroid_mask, centroid_mass, lt, c, pts)
+            xs = np.clip(np.floor(pts[:, 0] * sx).astype(np.int64), 0, map_width - 1); ys = np.clip(np.floor(pts[:, 1] * sy).astype(np.int64), 0, map_height - 1); vals = np.clip(pts[:, 2], 0.0, 1.0)
+            best = int(np.argmax(vals)); peak[lt, c, ys[best], xs[best]] = 1.0
+            if inst.distance is not None:
+                m = energy[lt, c] > 0.03; distance[lt, c][m] = float(inst.distance) / float(distance_scale_cm); distance_mask[lt, c][m] = 1.0
+    return out

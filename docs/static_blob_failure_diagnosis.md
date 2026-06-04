@@ -203,3 +203,156 @@ Minimum validation before another full run:
 - Verify prediction JSON has multiple categories when GT has multiple active categories.
 - Verify centroid std and raw argmax unique positions are not near zero.
 - Keep the coordinate and feature-dynamics tests as preflight checks.
+
+## 12. Comprehensive Fix And Formal Retraining
+
+New formal run:
+
+- `experiments/20260528_163655_full_heatmap_cached_fix2_coord_prior_static_blob_repair`
+- Config: `configs/av_heatmap_cached_aug_fix2.yaml`
+- Checkpoint used for demo: `best_loss.ckpt`
+- Best validation loss: epoch 28, `val_loss=34.101734`
+- Best epoch-28 validation metrics: `val_energy=0.755503`, `val_peak=3.483668`, `val_pearson=0.769091`, `val_centroid=0.237303`, `val_coord_dynamics=0.013965`
+
+The fix changed the training path, not just visualization:
+
+- `av_seld/models/decoder.py`
+  - Added a `CoordinateGaussianMapHead`.
+  - Each frame/class predicts a normalized coordinate, then renders a differentiable circular-x Gaussian map.
+  - Initialized energy/peak amplitudes with negative logit bias to avoid the old all-0.5 dense-map start.
+  - Disabled the low-rank residual path for fix2 with `coord_residual_scale: 0.0`.
+  - Added `coord_prior_blend` so visual heatmap coordinate statistics can provide a small dynamic spatial anchor.
+- `av_seld/models/av_sai_transformer.py`
+  - Added aligned visual-prior features from the 192-D heatmap embedding.
+  - Injects per-frame visual coordinate/confidence/area features into the audio-visual token stream.
+  - Passes a per-frame visual coordinate prior into the coordinate Gaussian decoder.
+- `av_seld/models/losses.py`
+  - Added spatial distribution CE for dense maps.
+  - Added direct circular coordinate loss on `coord_xy`.
+  - Added coordinate dynamics loss so moving GT cannot be matched by a completely fixed per-class average point.
+  - Reduced the incentive to win by smooth/static maps; fix2 sets `smoothness: 0.0`.
+- `av_seld/train.py`
+  - Added automatic activity `pos_weight`.
+  - Added per-epoch raw-output diagnostics in `diagnostics.csv`.
+  - Logs raw top-class distribution, raw argmax unique count, x/y std, boundary fraction, score statistics, and activity statistics.
+- `configs/av_heatmap_cached_aug_fix2.yaml` and `configs/loss_profiles.yaml`
+  - Enabled `map_head: coord_gaussian`.
+  - Enabled `use_aligned_visual_prior: true`.
+  - Set `coord_prior_blend: 0.25`.
+  - Increased centroid and coordinate dynamics supervision.
+
+Formal training diagnostics:
+
+- Epoch 0: raw top class `{0: 288}`, `raw_argmax_unique=6`, `x_std=1.452`, `y_std=0.000`, `boundary=0.000`.
+- Epoch 10: raw top classes `{0: 254, 1: 33, 5: 1}`, `raw_argmax_unique=16`, `x_std=5.247`, `y_std=0.658`, `boundary=0.000`.
+- Epoch 11: raw top classes `{0: 261, 5: 27}`, `raw_argmax_unique=22`, `x_std=4.010`, `y_std=2.180`, `boundary=0.000`.
+- Epoch 28 best-loss checkpoint: raw top class `{5: 288}`, `raw_argmax_unique=11`, `x_std=1.040`, `y_std=0.375`, `boundary=0.000`.
+- Final epoch 29: raw top class `{5: 288}`, `raw_argmax_unique=7`, `x_std=0.986`, `y_std=0.291`, `boundary=0.000`.
+
+Interpretation:
+
+- The original boundary-locked raw collapse is fixed: raw boundary fraction stayed `0.000` during the new formal run.
+- The model no longer produces a single invariant boundary peak; best-loss diagnostics show multiple raw argmax positions.
+- The remaining weakness is semantic/class bias, especially toward category 5 in later epochs. This is weaker than the original failure but still needs another training iteration for good SELD quality.
+
+## 13. New Demo And Post-Training Diagnostics
+
+New demo directory:
+
+- `outputs/demo_static_blob_debug/fold4_room23_mix001/fixed_demo_coord_prior_20260528/`
+
+Main outputs:
+
+- MP4: `outputs/demo_static_blob_debug/fold4_room23_mix001/fixed_demo_coord_prior_20260528/demo_av_seld_fixed.mp4`
+- Prediction JSON: `outputs/demo_static_blob_debug/fold4_room23_mix001/fixed_demo_coord_prior_20260528/pred_json/fold4_room23_mix001.json`
+- Demo report: `outputs/demo_static_blob_debug/fold4_room23_mix001/fixed_demo_coord_prior_20260528/demo_generation_report.md`
+- MP4 validation: `outputs/demo_static_blob_debug/fold4_room23_mix001/fixed_demo_coord_prior_20260528/mp4_validation_report.txt`
+- Debug frames: `outputs/demo_static_blob_debug/fold4_room23_mix001/fixed_demo_coord_prior_20260528/debug_frames/`
+- Raw-vs-postprocess: `outputs/demo_static_blob_debug/fold4_room23_mix001/fixed_demo_coord_prior_20260528/raw_vs_postprocess/raw_vs_postprocess_report.md`
+- Feature dynamics: `outputs/demo_static_blob_debug/fold4_room23_mix001/fixed_demo_coord_prior_20260528/feature_dynamics/feature_dynamics_report.md`
+- GT-vs-pred: `outputs/demo_static_blob_debug/fold4_room23_mix001/fixed_demo_coord_prior_20260528/gt_vs_pred/gt_vs_pred_report.md`
+- Coordinate tests: `outputs/demo_static_blob_debug/fold4_room23_mix001/fixed_demo_coord_prior_20260528/coordinate_render_tests/coordinate_rendering_test_report.md`
+
+MP4 validation:
+
+- Video codec: `h264`
+- Pixel format: `yuv420p`
+- Frame rate: `10/1`
+- Duration: `20.000000`
+- Audio codec: `aac`
+- Audio sample rate: `24000`
+- Audio channels: `2`
+- OpenCV first frame readable: `True`
+
+Prediction JSON dynamics after the fix:
+
+- Frames with predictions: `607`
+- Annotation count: `2308`
+- Metadata frame index contiguous: `True`
+- Category distribution: `{0: 607, 1: 607, 5: 607, 6: 428, 8: 52, 9: 7}`
+- Score mean/std/min/max: `0.410856 / 0.056484 / 0.300438 / 0.531713`
+- Centroid x mean/std/range: `245.791 / 10.011 / 207.036-269.216`
+- Centroid y mean/std/range: `110.301 / 1.683 / 103.805-113.030`
+- Unique sparse energy argmax positions: `36`
+- Boundary frames by centroid/argmax: `0/607`
+- Frame-to-frame map L1 mean/max: `0.00130068 / 0.00416115`
+
+New diagnosis flags:
+
+- `single_category: False`
+- `constant_scores_std_lt_0.002: False`
+- `spatially_static_centroid_and_argmax: False`
+- `boundary_locked: False`
+
+Raw-vs-postprocess after the fix, frames 0-99:
+
+- Raw top-class distribution: `{5: 100}`
+- Postprocess category distribution: `{0: 100}`
+- Raw argmax unique positions: `29`
+- Postprocess argmax unique positions: `14`
+- Raw argmax x/y std: `2.880 / 1.417`
+- Postprocess argmax x/y std: `2.841 / 1.375`
+- Raw boundary argmax frames: `0/100`
+- Postprocess boundary argmax frames: `0/100`
+- Raw selected-energy frame-to-frame L1 mean/max: `0.00164424 / 0.00704720`
+- Raw peak frame-to-frame L1 mean/max: `0.00724503 / 0.02908678`
+- Activity frame-to-frame L1 mean/max: `0.00403707 / 0.01481981`
+
+Raw-vs-postprocess conclusion:
+
+- Raw energy, raw peak, and activity are numerically dynamic.
+- Raw spatial argmax is not static and not boundary-locked.
+- Postprocess does not create a fixed blob and does not convert dynamic raw maps into static maps.
+- No fixed fallback blob was invoked.
+
+Feature dynamics after the fix:
+
+- Audio L1 frame-to-frame diff mean/std: `0.12093629 / 0.00594698`
+- Visual heatmap embedding L1 diff mean/std: `0.00629988 / 0.00560120`
+- Visual valid frames: `200/200`
+- Dataset test frame indices: `0-95`
+- Train random crop starts over five reads: `[476, 257, 7, 34, 491]`
+
+Coordinate and GT checks after the fix:
+
+- Coordinate rendering tests: overall pass `True`.
+- GT is dynamic and not boundary locked.
+- Prediction is also not boundary locked and no longer static by centroid std.
+- GT centroid x/y std over frames 0-199: `14.444 / 5.752`.
+- Prediction centroid x/y std over frames 0-199: `6.925 / 1.285`.
+- Prediction remains less dynamic than GT and is spatially biased to the right: GT x mean `207.984`, prediction x mean `250.003`.
+
+## 14. Remaining Work
+
+This round fixes the static boundary double-blob failure, but the model is still not a high-quality SELD model:
+
+- Later epochs still show semantic bias toward category 5 in raw top-class diagnostics.
+- Prediction centroid dynamics are weaker than GT, especially in y.
+- Predicted x is systematically right-shifted relative to GT on `fold4_room23_mix001`.
+
+Recommended next training iteration:
+
+- Add stronger multi-label semantic calibration: per-class focal/asymmetric BCE or class-balanced sampling, with explicit false-positive control on always-on classes.
+- Add a validation selector that penalizes raw top-class collapse, not only dense-map loss.
+- Train/evaluate with a checkpoint chosen by combined centroid + category diversity metrics, not by validation loss alone.
+- Consider structured visual tokens again after the coordinate head is stable; the current formal fix uses compact heatmap embeddings only.

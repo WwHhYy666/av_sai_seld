@@ -22,7 +22,8 @@ def audio_params(cfg: dict) -> dict:
         "n_mels": int(audio_cfg.get("n_mels", 64)),
         "gcc_max_lag": int(audio_cfg.get("gcc_max_lag", 8)),
         "feature_channels": int(audio_cfg.get("in_channels", 22)),
-        "feature_type": "logmag_ipd_gccphat",
+        "feature_type": "logmag_ipd_signed_gccphat_v3",
+        "time_aggregation": "adaptive_pool_v3",
     }
 
 
@@ -133,7 +134,7 @@ def main() -> None:
         "",
     ]
     lines.extend(f"- `{k}`: `{v}`" for k, v in params.items())
-    lines.extend(["", "## Notes", "", "Features are `[T, n_mels, 22]` and contain log magnitude, IPD cosine/sine, and compact GCC-PHAT spatial features aligned to 10 FPS."])
+    lines.extend(["", "## Notes", "", "Features are `[T, n_mels, 22]` and contain log magnitude, IPD cosine/sine, and signed GCC-PHAT TDOA features aligned to 10 FPS with full-timeline adaptive pooling."])
     (docs / "audio_cache_build_report.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 

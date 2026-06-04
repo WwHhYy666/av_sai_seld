@@ -1,0 +1,53 @@
+profiles:
+  balanced:
+    activity: 0.5
+    energy: 5.0
+    dice: 1.0
+    peak: 2.0
+    distance: 0.2
+    pearson: 0.5
+    smoothness: 0.05
+    energy_positive_weight: 10.0
+    energy_active_negative_weight: 0.20
+    energy_silent_weight: 0.03
+    focal_alpha: 2.0
+    focal_beta: 4.0
+  localization_energy_focused:
+    activity: 0.05
+    energy: 8.0
+    dice: 2.0
+    peak: 4.0
+    distance: 0.5
+    pearson: 1.0
+    smoothness: 0.03
+    energy_positive_weight: 14.0
+    energy_active_negative_weight: 0.12
+    energy_silent_weight: 0.02
+    focal_alpha: 2.0
+    focal_beta: 4.0
+  classification_near_zero:
+    activity: 0.02
+    energy: 9.0
+    dice: 2.5
+    peak: 4.5
+    distance: 0.6
+    pearson: 1.0
+    smoothness: 0.02
+    energy_positive_weight: 16.0
+    energy_active_negative_weight: 0.10
+    energy_silent_weight: 0.015
+    focal_alpha: 2.0
+    focal_beta: 4.0
+  classification_frozen_or_near_zero:
+    activity: 0.02
+    energy: 9.0
+    dice: 2.5
+    peak: 4.5
+    distance: 0.6
+    pearson: 1.0
+    smoothness: 0.02
+    energy_positive_weight: 16.0
+    energy_active_negative_weight: 0.10
+    energy_silent_weight: 0.015
+    focal_alpha: 2.0
+    focal_beta: 4.0

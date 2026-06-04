@@ -1,0 +1,20 @@
+_base_: av_heatmap_multipeak_v3.yaml
+run_name: debug_overfit_multipeak_v3
+
+data:
+  train_samples_per_sequence: 32
+  train_event_crop_probability: 1.0
+  eval_full_sequence: true
+
+augment:
+  enabled: false
+
+train:
+  epochs: 60
+  batch_size: 1
+  lr: 0.0003
+  warmup_steps: 100
+  early_stop_patience: 0
+  log_every: 10
+  train_max_sequences: 1
+  val_max_sequences: 1
